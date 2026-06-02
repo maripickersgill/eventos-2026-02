@@ -7,11 +7,12 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',system-ui,sans-serif;background:#0C0C0E;color:#e8e8e8;min-height:100vh;font-size:16px}
-select,input,button,textarea{font-family:inherit;font-size:inherit}
+select,input,button{font-family:inherit;font-size:inherit}
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:#111}
 ::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
 
+/* ── HEADER ── */
 .header{background:linear-gradient(135deg,#100F0F,#141420);border-bottom:1px solid #222;padding:18px 28px 16px}
 .logo-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .logo-icon{height:36px;display:flex;align-items:center}
@@ -22,11 +23,13 @@ select,input,button,textarea{font-family:inherit;font-size:inherit}
 .stat-num{font-size:22px;font-weight:800;color:#57DF7F}
 .stat-lbl{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.1em}
 
-.tabs{background:#0d0d10;border-bottom:1px solid #1e1e1e;display:flex;gap:0;padding:0 28px;overflow-x:auto}
+/* ── TABS ── */
+.tabs{background:#0d0d10;border-bottom:1px solid #1e1e1e;display:flex;gap:0;padding:0 28px}
 .tab{padding:14px 22px;font-size:14px;font-weight:600;color:#666;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
 .tab.active{color:#57DF7F;border-bottom-color:#57DF7F}
 .tab:hover:not(.active){color:#aaa}
 
+/* ── FILTER BAR ── */
 .filter-bar{background:#111115;border-bottom:1px solid #1e1e1e;padding:14px 28px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .fg{display:flex;flex-direction:column;gap:4px}
 .fg label{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.1em}
@@ -41,12 +44,12 @@ select,input,button,textarea{font-family:inherit;font-size:inherit}
 .pill{width:11px;height:11px;border-radius:50%;border:2px solid currentColor;transition:background .15s}
 .pill.filled{background:currentColor}
 
+/* ── CARDS ── */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding:22px 28px}
 .card{background:#14141a;border:1px solid #222;border-radius:14px;padding:16px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
 .card:hover{background:#1a1a24;border-color:#333;transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
 .card.past{opacity:.55}
 .card.planned{border-color:#57DF7F55;background:#0f1a10}
-.card.done{border-color:#3A6BF555;background:#0d1a3a22}
 .card-accent{position:absolute;top:0;left:0;right:0;height:3px}
 .card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;gap:5px;flex-wrap:wrap}
 .badges{display:flex;gap:5px;flex-wrap:wrap}
@@ -61,9 +64,8 @@ select,input,button,textarea{font-family:inherit;font-size:inherit}
 .av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;border:2px solid #14141a;margin-left:-6px}
 .plan-btn{background:#57DF7F22;border:1px solid #57DF7F55;border-radius:7px;color:#57DF7F;font-size:11px;font-weight:700;padding:4px 9px;cursor:pointer;white-space:nowrap}
 .plan-btn.added{background:#57DF7F;color:#000}
-.done-btn{background:#3A6BF522;border:1px solid #3A6BF555;border-radius:7px;color:#3A6BF5;font-size:11px;font-weight:700;padding:4px 9px;cursor:pointer;white-space:nowrap}
-.done-btn.done{background:#3A6BF5;color:#fff}
 
+/* ── LISTA ── */
 .lista-wrap{padding:14px 28px}
 .lista-head{display:grid;grid-template-columns:95px 1fr 75px 80px 165px 115px 105px;gap:8px;align-items:center;background:#111115;border-radius:9px 9px 0 0;padding:9px 14px}
 .lista-head span{font-size:10px;color:#666;font-weight:700;text-transform:uppercase}
@@ -71,8 +73,8 @@ select,input,button,textarea{font-family:inherit;font-size:inherit}
 .lrow:hover{background:#14141a}
 .lrow.past{opacity:.5}
 .lrow.planned{background:#0f1a10;border-left:2px solid #57DF7F}
-.lrow.done{background:#0d1a3a22;border-left:2px solid #3A6BF5}
 
+/* ── CALENDÁRIO ── */
 .cal-wrap{padding:22px 28px}
 .cal-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .cal-month{background:#14141a;border:1px solid #222;border-radius:14px;overflow:hidden}
@@ -83,23 +85,27 @@ select,input,button,textarea{font-family:inherit;font-size:inherit}
 .cal-ev{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:background .1s;margin-bottom:5px}
 .cal-ev:hover{background:#1e1e28}
 .cal-ev.past{opacity:.45}
+.cal-ev.planned{background:#0f1a1055}
 .cal-ev-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px}
 .cal-ev-info{flex:1;min-width:0}
 .cal-ev-name{font-size:13px;font-weight:700;color:#e8e8e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal-ev-sub{font-size:11px;color:#777;margin-top:2px}
 .cal-ev-val{font-size:11px;font-weight:700;color:#57DF7F;white-space:nowrap}
+.cal-empty{font-size:13px;color:#444;padding:14px 10px;font-style:italic}
 
+/* ── PLANEJAMENTO ── */
 .plan-wrap{padding:22px 28px;display:grid;grid-template-columns:1fr 340px;gap:18px}
 .plan-list{display:flex;flex-direction:column;gap:0}
 .plan-section-title{font-size:12px;font-weight:700;color:#57DF7F;text-transform:uppercase;letter-spacing:.1em;padding:12px 0 8px;border-bottom:1px solid #1e1e1e;margin-bottom:10px}
 .plan-empty{font-size:14px;color:#555;font-style:italic;padding:24px 0;text-align:center}
-.plan-item{background:#14141a;border:1px solid #222;border-radius:12px;padding:16px;margin-bottom:10px}
+.plan-item{background:#14141a;border:1px solid #222;border-radius:12px;padding:16px;margin-bottom:10px;position:relative}
 .plan-item.past{opacity:.5}
 .plan-item-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
 .plan-item-name{font-size:15px;font-weight:800;color:#fff}
 .plan-item-mes{font-size:12px;color:#888;margin-top:2px}
 .plan-remove{background:transparent;border:none;color:#555;cursor:pointer;font-size:16px;padding:0 2px}
 .plan-remove:hover{color:#f87171}
+.plan-item-pessoas{margin-bottom:10px}
 .plan-item-label{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
 .pessoas-grid{display:flex;flex-wrap:wrap;gap:5px}
 .pessoa-toggle{background:#1a1a20;border:1px solid #2e2e38;border-radius:16px;padding:4px 11px;font-size:12px;font-weight:600;color:#888;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .12s}
@@ -109,11 +115,12 @@ select,input,button,textarea{font-family:inherit;font-size:inherit}
 .plan-custo-val{font-size:15px;font-weight:800;color:#57DF7F}
 .plan-custo-nd{font-size:12px;color:#555;font-style:italic}
 
+/* ── SIDEBAR ORÇAMENTO ── */
 .budget-sidebar{position:sticky;top:22px;align-self:flex-start}
 .budget-box{background:#14141a;border:1px solid #222;border-radius:14px;padding:18px;margin-bottom:12px}
 .budget-box-title{font-size:12px;font-weight:700;color:#57DF7F;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
 .budget-period{display:flex;gap:5px;margin-bottom:14px}
-.period-btn{flex:1;background:#1a1a20;border:1px solid #2e2e38;border-radius:7px;color:#888;font-size:11px;font-weight:600;padding:6px;cursor:pointer;text-align:center;transition:all .12px}
+.period-btn{flex:1;background:#1a1a20;border:1px solid #2e2e38;border-radius:7px;color:#888;font-size:11px;font-weight:600;padding:6px;cursor:pointer;text-align:center;transition:all .12s}
 .period-btn.active{background:#57DF7F22;border-color:#57DF7F;color:#57DF7F}
 .budget-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #1e1e1e}
 .budget-row:last-child{border-bottom:none}
@@ -128,65 +135,13 @@ select,input,button,textarea{font-family:inherit;font-size:inherit}
 .budget-bar-track{height:6px;background:#1e1e1e;border-radius:3px;overflow:hidden}
 .budget-bar-fill{height:100%;border-radius:3px;transition:width .4s}
 .export-btn{width:100%;background:linear-gradient(135deg,#57DF7F,#3A6BF5);border:none;border-radius:9px;color:#000;font-weight:800;font-size:14px;padding:12px;cursor:pointer;margin-top:4px}
+.mes-breakdown{margin-top:8px}
 .mes-br-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px;border-bottom:1px solid #1a1a1a}
 .mes-br-row:last-child{border-bottom:none}
+.mes-br-name{color:#888}
+.mes-br-val{font-weight:700;color:#fff}
 
-/* HISTÓRICO */
-.hist-wrap{padding:22px 28px}
-.hist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-bottom:24px}
-.hist-card{background:#14141a;border:1px solid #3A6BF544;border-radius:14px;padding:16px;position:relative}
-.hist-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
-.hist-title{font-size:15px;font-weight:800;color:#fff}
-.hist-meta{font-size:11px;color:#888;margin-top:2px}
-.hist-stars{color:#F9A825;font-size:16px;letter-spacing:2px}
-.hist-detail{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
-.hist-cell{background:#0f0f14;border-radius:7px;padding:8px 11px}
-.hist-cell-lbl{font-size:9px;color:#666;text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
-.hist-cell-val{font-size:12px;color:#ddd;font-weight:600}
-.hist-notes{background:#0f0f14;border-radius:7px;padding:9px 12px;font-size:12px;color:#999;line-height:1.5;margin-bottom:8px;font-style:italic}
-.hist-rm{position:absolute;top:12px;right:12px;background:transparent;border:none;color:#444;cursor:pointer;font-size:14px}
-.hist-rm:hover{color:#f87171}
-.hist-summary{background:#14141a;border:1px solid #3A6BF533;border-radius:14px;padding:18px;margin-bottom:20px}
-.hist-summary-title{font-size:12px;font-weight:700;color:#3A6BF5;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
-.hist-kpi-row{display:flex;gap:12px;flex-wrap:wrap}
-.hist-kpi{background:#0f0f14;border-radius:9px;padding:12px 18px;flex:1;min-width:120px;text-align:center}
-.hist-kpi-num{font-size:24px;font-weight:800;color:#3A6BF5}
-.hist-kpi-lbl{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
-
-/* ADICIONAR EVENTO */
-.add-wrap{padding:22px 28px;max-width:900px}
-.add-section{font-size:12px;font-weight:700;color:#57DF7F;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #1e1e1e}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-.form-full{grid-column:1/-1}
-.form-group{display:flex;flex-direction:column;gap:5px}
-.form-group label{font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
-.form-group input,.form-group select,.form-group textarea{background:#1a1a20;border:1px solid #2e2e38;border-radius:9px;color:#e8e8e8;padding:10px 13px;font-size:13px;outline:none;transition:border-color .15s}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#57DF7F55}
-.form-group textarea{resize:vertical;min-height:70px}
-.form-actions{display:flex;gap:10px;margin-top:6px}
-.btn-primary{background:#57DF7F;border:none;border-radius:9px;color:#000;font-weight:800;font-size:14px;padding:11px 24px;cursor:pointer;transition:opacity .15s}
-.btn-primary:hover{opacity:.85}
-.btn-secondary{background:transparent;border:1px solid #2e2e38;border-radius:9px;color:#888;font-size:14px;font-weight:600;padding:11px 20px;cursor:pointer}
-.btn-secondary:hover{border-color:#555;color:#ccc}
-.btn-danger{background:transparent;border:1px solid #f8717144;border-radius:9px;color:#f87171;font-size:14px;font-weight:600;padding:11px 20px;cursor:pointer}
-
-/* CONFIG / GITHUB */
-.config-wrap{padding:22px 28px;max-width:700px}
-.config-section{font-size:12px;font-weight:700;color:#57DF7F;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #1e1e1e;margin-top:24px}
-.config-section:first-child{margin-top:0}
-.config-card{background:#14141a;border:1px solid #222;border-radius:12px;padding:18px;margin-bottom:14px}
-.config-desc{font-size:13px;color:#888;line-height:1.6;margin-bottom:14px}
-.config-status{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;padding:9px 13px;border-radius:8px}
-.config-status.ok{background:#57DF7F15;border:1px solid #57DF7F44;color:#57DF7F}
-.config-status.err{background:#f8717115;border:1px solid #f8717144;color:#f87171}
-.config-status.warn{background:#F9A82515;border:1px solid #F9A82544;color:#F9A825}
-.sync-bar{display:flex;align-items:center;gap:10px;background:#1a1a20;border:1px solid #2e2e38;border-radius:9px;padding:10px 14px;margin-top:10px;font-size:13px;color:#888}
-.sync-dot{width:8px;height:8px;border-radius:50%;background:#555;flex-shrink:0}
-.sync-dot.syncing{background:#F9A825;animation:pulse 1s infinite}
-.sync-dot.ok{background:#57DF7F}
-.sync-dot.err{background:#f87171}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
+/* ── TIME ── */
 .team-wrap{padding:22px 28px}
 .team-hint{font-size:13px;color:#666;margin-bottom:14px}
 .person-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -201,6 +156,7 @@ select,input,button,textarea{font-family:inherit;font-size:inherit}
 .minicard:hover{background:#1a1a24}
 .minicard.past{opacity:.45}
 
+/* ── MODAL ── */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
 .modal-box{background:#15151e;border:1px solid #2a2a3a;border-radius:18px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;padding:26px}
 .modal-accent{height:4px;border-radius:4px;margin-bottom:18px}
@@ -218,89 +174,19 @@ select,input,button,textarea{font-family:inherit;font-size:inherit}
 .empty{text-align:center;color:#555;padding:60px;font-size:15px}
 .past-tag{background:#f8717122;border:1px solid #f8717144;border-radius:4px;color:#f87171;font-size:10px;font-weight:700;padding:2px 7px}
 .future-tag{background:#57DF7F22;border:1px solid #57DF7F44;border-radius:4px;color:#57DF7F;font-size:10px;font-weight:700;padding:2px 7px}
-.done-tag{background:#3A6BF522;border:1px solid #3A6BF544;border-radius:4px;color:#3A6BF5;font-size:10px;font-weight:700;padding:2px 7px}
-
-/* CSV import */
-.csv-drop{border:2px dashed #2e2e38;border-radius:12px;padding:30px;text-align:center;cursor:pointer;transition:all .2s;color:#555;font-size:13px;margin-bottom:16px}
-.csv-drop:hover,.csv-drop.drag{border-color:#57DF7F55;background:#57DF7F08;color:#57DF7F}
-.csv-preview{background:#0f0f14;border-radius:9px;padding:12px;font-size:12px;color:#888;max-height:200px;overflow-y:auto;margin-bottom:12px;font-family:monospace}
-
-.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:#1a1a24;border:1px solid #333;border-radius:10px;padding:12px 18px;font-size:13px;font-weight:600;color:#e8e8e8;pointer-events:none;opacity:0;transform:translateY(8px);transition:all .25s}
-.toast.show{opacity:1;transform:translateY(0)}
-.toast.ok{border-color:#57DF7F55;color:#57DF7F}
-.toast.err{border-color:#f8717155;color:#f87171}
-
-/* ── SCORECARD ── */
-.score-wrap{padding:22px 28px}
-.score-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-bottom:24px}
-.score-card{background:#14141a;border:1px solid #222;border-radius:14px;padding:16px;cursor:pointer;transition:all .18s;position:relative}
-.score-card:hover{border-color:#333;transform:translateY(-2px)}
-.score-card.top1{border-color:#57DF7F;background:linear-gradient(135deg,#0f1a10,#14141a)}
-.score-card.top2{border-color:#F9A825aa}
-.score-card.top3{border-color:#3A6BF5aa}
-.score-rank{position:absolute;top:14px;right:14px;font-size:22px;font-weight:900}
-.score-bar-wrap{margin:10px 0 4px}
-.score-bar-track{height:8px;background:#1e1e1e;border-radius:4px;overflow:hidden}
-.score-bar-fill{height:100%;border-radius:4px;transition:width .6s}
-.score-dims{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.score-dim{background:#0f0f14;border-radius:7px;padding:7px 10px}
-.score-dim-lbl{font-size:9px;color:#666;text-transform:uppercase;letter-spacing:.1em}
-.score-dim-val{font-size:12px;font-weight:700;margin-top:1px}
-.score-filters{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
-.score-filter-btn{background:#1a1a20;border:1px solid #2e2e38;border-radius:8px;color:#888;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
-.score-filter-btn.active{background:#57DF7F22;border-color:#57DF7F;color:#57DF7F}
-
-/* ── TRAVEL COSTS ── */
-.travel-section{background:#0f0f14;border-radius:9px;padding:11px 13px;margin-top:10px}
-.travel-title{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;font-weight:700}
-.travel-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #1a1a1a;font-size:12px}
-.travel-row:last-child{border-bottom:none}
-.travel-lbl{color:#888;display:flex;align-items:center;gap:5px}
-.travel-val{font-weight:700;color:#e8e8e8}
-.travel-total{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#57DF7F11,#3A6BF511);border:1px solid #57DF7F22;border-radius:8px;padding:9px 12px;margin-top:8px}
-.travel-total-lbl{font-size:11px;color:#888}
-.travel-total-val{font-size:16px;font-weight:800;color:#57DF7F}
-.travel-edit-btn{background:transparent;border:1px solid #2e2e38;border-radius:6px;color:#666;font-size:10px;padding:3px 8px;cursor:pointer}
-.travel-edit-btn:hover{border-color:#57DF7F55;color:#57DF7F}
-
-/* ── ONE PAGER ── */
-.onepager-wrap{padding:22px 28px}
-.onepager-controls{display:flex;gap:10px;margin-bottom:20px;align-items:center;flex-wrap:wrap}
-.onepager-preview{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.6);max-width:860px}
-
-@media print {
-  body > #root > .header,
-  body > #root > .tabs,
-  body > #root > .filter-bar { display:none!important }
-  .onepager-wrap .onepager-controls { display:none!important }
-  body { background:#fff }
-  .onepager-preview { box-shadow:none;border-radius:0;max-width:100% }
-}
-
-/* ── TRAVEL MODAL EDITOR ── */
-.travel-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:2000;padding:20px}
-.travel-modal-box{background:#15151e;border:1px solid #2a2a3a;border-radius:16px;max-width:480px;width:100%;padding:22px}
-
 </style>
 </head>
 <body>
 <div id="root"></div>
-<div class="toast" id="toast"></div>
-
 <script>
-// ── CONSTANTS ─────────────────────────────────────────────────────────────────
 const TODAY = new Date(2026,4,20);
-const MES_NUM = {Janeiro:1,Fevereiro:2,Março:3,Abril:4,Maio:5,Junho:6,Julho:7,Agosto:8,Setembro:9,Outubro:10,Novembro:11,Dezembro:12,"A definir":99};
-const MESES_ORDER = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro","A definir"];
-const GITHUB_REPO = "maripickersgill/eventos-2026";
-const GITHUB_FILE = "data.json";
-const GITHUB_BRANCH = "main";
+const MES_NUM = {Março:3,Abril:4,Maio:5,Junho:6,Julho:7,Agosto:8,Setembro:9,Outubro:10,Novembro:11,Dezembro:12,"A definir":99};
 
 const TEAM=[
   {nome:"Anna",    cargo:"Marketing",        cidade:"Campinas",       estado:"São Paulo",        r:"Sudeste"},
   {nome:"Andrews", cargo:"Growth",           cidade:"Manaus",         estado:"Amazonas",         r:"Norte"},
   {nome:"Luiza",   cargo:"—",               cidade:"—",              estado:"—",                r:"—"},
-  {nome:"Camile",  cargo:"Design",          cidade:"Gravataí",       estado:"Rio Grande do Sul", r:"Sul"},
+  {nome:"Camile",  cargo:"—",               cidade:"Gravataí",       estado:"Rio Grande do Sul", r:"Sul"},
   {nome:"Julia",   cargo:"—",               cidade:"Belo Horizonte", estado:"Minas Gerais",      r:"Sudeste"},
   {nome:"Victória",cargo:"—",               cidade:"São Paulo",      estado:"São Paulo",         r:"Sudeste"},
   {nome:"Rayssa",  cargo:"—",               cidade:"—",              estado:"—",                 r:"—"},
@@ -324,14 +210,14 @@ const MARCA_META={
   "Ezor":{c:"#E05C2A",bg:"#3a1208"},
   "—":{c:"#888",bg:"#222"},
 };
+const MESES_ORDER=["Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro","A definir"];
 const CATS=["Todas",...Object.keys(CAT_META)];
 
-// ── BASE EVENTS ───────────────────────────────────────────────────────────────
-const BASE_EVENTS=[
+const E=[
   {id:1,mes:"Março",n:3,evento:"CMO Summit",local:"Expo Center Norte (SP)",estado:"São Paulo",regiao:"Sudeste",cat:"Marketing & Comunicação",marca:"Spun",escopo:"Brasil",vm:987,vd:"R$ 987",site:"https://cmosummit.com.br/",desc:"Imersão com os maiores profissionais de marketing em um só lugar."},
   {id:2,mes:"Março",n:3,evento:"South Summit Brazil",local:"Cais Mauá, Porto Alegre",estado:"Rio Grande do Sul",regiao:"Sul",cat:"Negócios & Empreendedorismo",marca:"Spun",escopo:"Brasil",vm:null,vd:"A divulgar",site:"https://www.southsummit.io/pt",desc:"Ponto de conexões entre investidores, empresas e startups."},
   {id:3,mes:"Março",n:3,evento:"Tijuca Geek Festival",local:"Rio de Janeiro",estado:"Rio de Janeiro",regiao:"Sudeste",cat:"Games & Cultura Pop",marca:"Ezor",escopo:"Brasil",vm:null,vd:"A divulgar",site:"https://tijucageekfestival.com.br/",desc:"Anime, manga, cosplay, K-Pop, RPG e cultura japonesa."},
-  {id:4,mes:"Março",n:3,evento:"Geek Day",local:"Londrina (PR)",estado:"Paraná",regiao:"Sul",cat:"Marketing & Comunicação",marca:"Ezor",escopo:"Brasil",vm:null,vd:"A divulgar",site:"",desc:"Evento de cultura gamer, cosplay, kpop, anime."},
+  {id:4,mes:"Março",n:3,evento:"Geek Day",local:"Londrina (PR)",estado:"Paraná",regiao:"Sul",cat:"Games & Cultura Pop",marca:"Ezor",escopo:"Brasil",vm:null,vd:"A divulgar",site:"",desc:"Evento de cultura gamer, cosplay, kpop, anime."},
   {id:5,mes:"Março",n:3,evento:"Video Game Hall",local:"Rio de Janeiro",estado:"Rio de Janeiro",regiao:"Sudeste",cat:"Games & Cultura Pop",marca:"Ezor",escopo:"Brasil",vm:null,vd:"A divulgar",site:"",desc:"Maior celebração gamer do Rio."},
   {id:6,mes:"Abril",n:4,evento:"VTEX Day",local:"São Paulo Expo (SP)",estado:"São Paulo",regiao:"Sudeste",cat:"E-commerce & Varejo",marca:"Spun",escopo:"Brasil",vm:2000,vd:"R$ 2.000",site:"https://vtexday.vtex.com/",desc:"O maior evento de digital commerce do mundo."},
   {id:7,mes:"Abril",n:4,evento:"BiS SiGMA South America",local:"São Paulo (SP)",estado:"São Paulo",regiao:"Sudeste",cat:"iGaming & Betting",marca:"Ezor",escopo:"Brasil",vm:null,vd:"A divulgar",site:"https://sigma.world/pt-br/",desc:"Ecossistema de iGaming, apostas esportivas e afiliados."},
@@ -392,154 +278,36 @@ const BASE_EVENTS=[
   {id:62,mes:"Novembro",n:11,evento:"Web Summit",local:"Lisboa — Portugal",estado:"Portugal",regiao:"Europa",cat:"Tech & Inovação",marca:"—",escopo:"Internacional",vm:545,vd:"€ 495+",site:"https://websummit.com",desc:"Um dos maiores eventos de tecnologia da Europa. Startups e líderes globais."},
 ];
 
-// ── STATE ─────────────────────────────────────────────────────────────────────
-let S={
-  tab:"eventos",escopo:"Todos",cat:"Todas",reg:"Todas",marca:"Todas",mes:"Todos",
-  bpp:"",qtd:1,busca:"",onlyFuture:false,view:"cards",modal:null,teamSel:[],
-  plan:{},planPeriod:"anual",
-  travelOverrides:{},travelEdit:null,
-  scoreCatFilter:"Todas",scoreShowAll:false,
-  // persisted via github
-  customEvents:[],    // eventos adicionados manualmente
-  historico:[],       // {id, eventoId, eventoNome, mes, local, pessoas, custoReal, nota, notas, data}
-  // github
-  ghToken: localStorage.getItem("gh_token")||"",
-  ghFileSha:"",
-  syncStatus:"idle",  // idle | syncing | ok | err
-  syncMsg:"",
-  // ui
-  addForm:{evento:"",mes:"Maio",local:"",estado:"",regiao:"Sudeste",cat:"Marketing & Comunicação",marca:"Spun",escopo:"Brasil",vm:"",site:"",desc:""},
-  histForm:null, // eventoId being marked as done
-  csvPreview:null,
-};
-
-const REGS_LIST=["Todas",...[...new Set(BASE_EVENTS.map(e=>e.regiao))].filter(r=>r!=="A definir").sort(),"A definir"];
-
-// ── GITHUB API ────────────────────────────────────────────────────────────────
-async function ghFetch(path,method="GET",body=null){
-  const headers={"Authorization":`Bearer ${S.ghToken}`,"Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"};
-  const opts={method,headers};
-  if(body)opts.body=JSON.stringify(body);
-  const r=await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${path}`,opts);
-  if(!r.ok){const e=await r.json();throw new Error(e.message||r.statusText);}
-  return r.json();
-}
-
-async function loadFromGithub(){
-  if(!S.ghToken){S.syncStatus="warn";S.syncMsg="Token não configurado — usando dados locais.";render();return;}
-  S.syncStatus="syncing";S.syncMsg="Carregando...";render();
-  try{
-    const data=await ghFetch(GITHUB_FILE);
-    S.ghFileSha=data.sha;
-    const parsed=JSON.parse(atob(data.content.replace(/\n/g,"")));
-    S.customEvents=parsed.customEvents||[];
-    S.plan=parsed.plan||{};
-    S.historico=parsed.historico||[];
-    S.travelOverrides=parsed.travelOverrides||{};
-    S.syncStatus="ok";S.syncMsg="Sincronizado com GitHub";
-    toast("✓ Dados carregados do GitHub","ok");
-  }catch(e){
-    if(e.message&&e.message.includes("Not Found")){
-      // arquivo não existe ainda, vamos criar
-      await saveToGithub(true);
-    } else {
-      S.syncStatus="err";S.syncMsg="Erro: "+e.message;
-      toast("Erro ao carregar: "+e.message,"err");
-    }
-  }
-  render();
-}
-
-async function saveToGithub(initial=false){
-  if(!S.ghToken){toast("Configure o token GitHub primeiro","err");return;}
-  S.syncStatus="syncing";S.syncMsg="Salvando...";render();
-  try{
-    const content=btoa(unescape(encodeURIComponent(JSON.stringify({
-      customEvents:S.customEvents,
-      plan:S.plan,
-      historico:S.historico,
-      travelOverrides:S.travelOverrides||{},
-      updatedAt:new Date().toISOString()
-    },null,2))));
-    const body={message:initial?"Init: criar data.json":"Update: salvar dados",content,branch:GITHUB_BRANCH};
-    if(S.ghFileSha)body.sha=S.ghFileSha;
-    const res=await ghFetch(GITHUB_FILE,"PUT",body);
-    S.ghFileSha=res.content.sha;
-    S.syncStatus="ok";S.syncMsg="Salvo — "+new Date().toLocaleTimeString("pt-BR");
-    toast("✓ Salvo no GitHub","ok");
-  }catch(e){
-    S.syncStatus="err";S.syncMsg="Erro ao salvar: "+e.message;
-    toast("Erro ao salvar: "+e.message,"err");
-  }
-  render();
-}
-
-// ── HELPERS ───────────────────────────────────────────────────────────────────
-function allEvents(){return [...BASE_EVENTS,...S.customEvents];}
 function isPast(ev){return ev.n < TODAY.getMonth()+1;}
 function isFuture(ev){return ev.n > TODAY.getMonth()+1 || ev.n===99;}
 function isCurrentMonth(ev){return ev.n===TODAY.getMonth()+1;}
 function hsl(s){return `hsl(${(s.charCodeAt(0)*47)%360},48%,40%)`;}
-function prox(ev){return TEAM.filter(p=>ev.escopo==="Internacional"?p.r==="Internacional":ev.estado===p.estado);}
-function fmtBRL(v){return Math.round(v).toLocaleString("pt-BR");}
-function nextId(){return Math.max(0,...allEvents().map(e=>e.id))+1;}
-function nextHistId(){return Math.max(0,...S.historico.map(h=>h.id||0))+1;}
-function isDone(evId){return S.historico.some(h=>h.eventoId===evId);}
+function prox(ev){return TEAM.filter(p=>ev.escopo==="Internacional"&&p.r==="Internacional"||ev.escopo==="Brasil"&&p.estado===ev.estado);}
 
-function toast(msg,type="ok"){
-  const t=document.getElementById("toast");
-  if(!t)return;
-  t.textContent=msg;t.className="toast show "+(type||"");
-  clearTimeout(t._t);t._t=setTimeout(()=>t.className="toast",2800);
-}
+let S={
+  tab:"eventos",escopo:"Todos",cat:"Todas",reg:"Todas",marca:"Todas",mes:"Todos",
+  bpp:"",qtd:1,busca:"",onlyFuture:false,view:"cards",modal:null,teamSel:[],
+  plan:{},planPeriod:"anual",planMesFocus:TODAY.getMonth()+1,
+};
+
+const REGS_LIST=["Todas",...[...new Set(E.map(e=>e.regiao))].sort()];
 
 function set(k,v){S[k]=v;render();}
 function tog(k,v){S[k]=S[k].includes(v)?S[k].filter(x=>x!==v):[...S[k],v];render();}
 function clr(){S={...S,escopo:"Todos",cat:"Todas",reg:"Todas",marca:"Todas",mes:"Todos",bpp:"",qtd:1,busca:"",onlyFuture:false,teamSel:[]};render();}
-
-function addPlan(id){if(!S.plan[id])S.plan[id]={pessoas:[]};saveToGithub();render();}
-function removePlan(id){delete S.plan[id];saveToGithub();render();}
+function addPlan(id){if(!S.plan[id])S.plan[id]={pessoas:[]};render();}
+function removePlan(id){delete S.plan[id];render();}
 function togPlanPessoa(id,nome){
   if(!S.plan[id])return;
   const arr=S.plan[id].pessoas;
   S.plan[id].pessoas=arr.includes(nome)?arr.filter(x=>x!==nome):[...arr,nome];
   render();
 }
-function savePlanPessoas(id){saveToGithub();}
-
-function removeCustomEvent(id){
-  S.customEvents=S.customEvents.filter(e=>e.id!==id);
-  delete S.plan[id];
-  saveToGithub();render();
-}
-function removeHistorico(id){
-  S.historico=S.historico.filter(h=>h.id!==id);
-  saveToGithub();render();
-}
-
-function planCusto(id){
-  const ev=allEvents().find(e=>e.id===id);
-  if(!ev||!ev.vm)return null;
-  const q=S.plan[id]?.pessoas?.length||0;
-  return q===0?null:ev.vm*q;
-}
-function totalPlanCusto(period){
-  let total=0,nd=0;const mes=TODAY.getMonth()+1;
-  const evIds=Object.keys(S.plan).map(Number);
-  const evs=evIds.map(id=>allEvents().find(e=>e.id===id)).filter(Boolean);
-  const ff=evs.filter(ev=>{
-    if(period==="mensal")return ev.n===mes;
-    if(period==="semestral"){const h=mes<=6?[1,2,3,4,5,6]:[7,8,9,10,11,12];return h.includes(ev.n);}
-    return true;
-  });
-  ff.forEach(ev=>{const c=planCusto(ev.id);if(c!==null)total+=c;else nd++;});
-  return{total,nd,evs:ff};
-}
 
 function filtered(){
   const budget=S.bpp?parseFloat(S.bpp)*S.qtd:null;
   const bl=S.busca.toLowerCase();
-  return allEvents().filter(ev=>{
+  return E.filter(ev=>{
     if(S.onlyFuture&&!isFuture(ev)&&!isCurrentMonth(ev))return false;
     if(S.escopo!=="Todos"&&ev.escopo!==S.escopo)return false;
     if(S.cat!=="Todas"&&ev.cat!==S.cat)return false;
@@ -553,134 +321,69 @@ function filtered(){
   }).sort((a,b)=>a.n-b.n||a.evento.localeCompare(b.evento));
 }
 
+function planCusto(id){
+  const ev=E.find(e=>e.id===id);
+  if(!ev||!ev.vm)return null;
+  const qtd=S.plan[id]?.pessoas?.length||0;
+  return qtd===0?null:ev.vm*qtd;
+}
+function totalPlanCusto(period){
+  let total=0;let nd=0;
+  const mes=TODAY.getMonth()+1;
+  const evIds=Object.keys(S.plan).map(Number);
+  const evs=evIds.map(id=>E.find(e=>e.id===id)).filter(Boolean);
+  const ff=evs.filter(ev=>{
+    if(period==="mensal")return ev.n===S.planMesFocus;
+    if(period==="semestral"){const half=mes<=6?[1,2,3,4,5,6]:[7,8,9,10,11,12];return half.includes(ev.n);}
+    return true;
+  });
+  ff.forEach(ev=>{
+    const c=planCusto(ev.id);
+    if(c!==null)total+=c;
+    else nd++;
+  });
+  return{total,nd,evs:ff};
+}
+
+function fmtBRL(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:0});}
+
 function bdg(t,c,bg,big){
   const p=big?"4px 10px":"3px 8px",fs=big?12:11;
   return `<span class="badge" style="background:${bg};color:${c};font-size:${fs}px;padding:${p}">${t}</span>`;
 }
 
-// ── CSV IMPORT ────────────────────────────────────────────────────────────────
-function handleCSVFile(file){
-  if(!file)return;
-  const reader=new FileReader();
-  reader.onload=e=>{
-    const lines=e.target.result.split("\n").map(l=>l.trim()).filter(l=>l);
-    S.csvPreview=lines;render();
-  };
-  reader.readAsText(file);
-}
-function importCSV(){
-  if(!S.csvPreview||S.csvPreview.length<2){toast("CSV vazio","err");return;}
-  const header=S.csvPreview[0].split(",").map(h=>h.replace(/"/g,"").trim().toLowerCase());
-  let added=0;
-  S.csvPreview.slice(1).forEach(line=>{
-    const cols=line.split(",").map(c=>c.replace(/"/g,"").trim());
-    const get=k=>{const i=header.indexOf(k);return i>=0?cols[i]||"":"";}
-    const nome=get("evento")||get("nome")||get("event");
-    if(!nome)return;
-    const mes=get("mês")||get("mes")||"A definir";
-    const n=MES_NUM[mes]||99;
-    const vmRaw=get("valor")||get("vm")||get("price")||"";
-    const vm=parseFloat(vmRaw.replace(/[^0-9.]/g,""))||null;
-    S.customEvents.push({
-      id:nextId(),mes,n,evento:nome,
-      local:get("local")||"A definir",
-      estado:get("estado")||"A definir",
-      regiao:get("região")||get("regiao")||"A definir",
-      cat:get("categoria")||get("cat")||"Marketing & Comunicação",
-      marca:get("marca")||"Spun",
-      escopo:get("escopo")||"Brasil",
-      vm,vd:vm?`R$ ${fmtBRL(vm)}`:vmRaw||"A divulgar",
-      site:get("site")||get("url")||"",
-      desc:get("descrição")||get("descricao")||get("desc")||"",
-      custom:true,
-    });
-    added++;
-  });
-  if(added>0){saveToGithub();toast(`${added} eventos importados`,"ok");}
-  else toast("Nenhum evento encontrado no CSV","err");
-  S.csvPreview=null;render();
-}
-
-// ── ADD EVENT FORM ────────────────────────────────────────────────────────────
-function submitAddForm(){
-  const f=S.addForm;
-  if(!f.evento.trim()){toast("Nome do evento é obrigatório","err");return;}
-  const n=MES_NUM[f.mes]||99;
-  const vm=parseFloat(f.vm)||null;
-  S.customEvents.push({
-    id:nextId(),mes:f.mes,n,evento:f.evento.trim(),
-    local:f.local||"A definir",estado:f.estado||"A definir",
-    regiao:f.regiao||"A definir",cat:f.cat,marca:f.marca,escopo:f.escopo,
-    vm,vd:vm?`R$ ${fmtBRL(vm)}`:f.vm||"A divulgar",
-    site:f.site||"",desc:f.desc||"",custom:true,
-  });
-  S.addForm={evento:"",mes:"Maio",local:"",estado:"",regiao:"Sudeste",cat:"Marketing & Comunicação",marca:"Spun",escopo:"Brasil",vm:"",site:"",desc:""};
-  saveToGithub();
-  toast("Evento adicionado!","ok");
-  render();
-}
-
-// ── HISTORICO FORM ────────────────────────────────────────────────────────────
-function openHistForm(evId){S.histForm={evId,pessoas:[],custoReal:"",nota:5,notas:""};render();}
-function togHistPessoa(nome){
-  if(!S.histForm)return;
-  const arr=S.histForm.pessoas;
-  S.histForm.pessoas=arr.includes(nome)?arr.filter(x=>x!==nome):[...arr,nome];
-  render();
-}
-function submitHistForm(){
-  const f=S.histForm;if(!f)return;
-  const ev=allEvents().find(e=>e.id===f.evId);if(!ev)return;
-  S.historico.push({
-    id:nextHistId(),eventoId:f.evId,eventoNome:ev.evento,
-    mes:ev.mes,local:ev.local,cat:ev.cat,marca:ev.marca,
-    pessoas:f.pessoas,custoReal:parseFloat(f.custoReal)||0,
-    nota:f.nota,notas:f.notas,data:new Date().toISOString(),
-  });
-  delete S.plan[f.evId];
-  S.histForm=null;
-  saveToGithub();toast("Evento registrado no histórico!","ok");render();
-}
-
-// ── RENDERS ───────────────────────────────────────────────────────────────────
 function renderHeader(fl){
   const cv=fl.filter(e=>e.vm!==null&&e.vm>0);
   const med=cv.length?Math.round(cv.reduce((s,e)=>s+e.vm,0)/cv.length):0;
+  const tbgt=S.bpp&&S.qtd?parseFloat(S.bpp)*S.qtd:null;
   const planCount=Object.keys(S.plan).length;
-  const syncDot=S.syncStatus==="syncing"?"⟳":S.syncStatus==="ok"?"●":S.syncStatus==="warn"?"◐":"○";
-  const syncColor=S.syncStatus==="ok"?"#57DF7F":S.syncStatus==="syncing"?"#F9A825":S.syncStatus==="warn"?"#F9A825":"#f87171";
   return `<div class="header">
     <div class="logo-row">
-      <div class="logo-icon"><img src="https://www.spun.com.br/wp-content/uploads/2026/03/horizontal_2-scaled.png" style="height:36px;width:auto;object-fit:contain" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt="Spun"><div style="display:none;width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#57DF7F,#3A6BF5);align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#000">S</div></div>
+      <div class="logo-icon"><img src="https://www.spun.com.br/wp-content/uploads/2026/03/horizontal_2-scaled.png" style="height:36px;width:auto;object-fit:contain"></div>
       <div><div class="logo-title">Eventos 2026</div><div class="logo-sub">Spun Mídia · Ezor · Internacional</div></div>
-      <div style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:${syncColor};cursor:pointer" onclick="set('tab','config')" title="${S.syncMsg||'Configurar GitHub'}">
-        <span style="font-size:14px">${syncDot}</span>${S.syncMsg||"Configurar sync"}
-      </div>
     </div>
     <div class="stats-bar">
       <div class="stat"><span class="stat-num">${fl.length}</span><span class="stat-lbl">filtrados</span></div>
-      <div class="stat"><span class="stat-num">${allEvents().length}</span><span class="stat-lbl">total</span></div>
+      <div class="stat"><span class="stat-num">${E.length}</span><span class="stat-lbl">total</span></div>
       <div class="stat"><span class="stat-num">${fl.filter(e=>isFuture(e)||isCurrentMonth(e)).length}</span><span class="stat-lbl">futuros</span></div>
       <div class="stat"><span class="stat-num">${med?`R$${fmtBRL(med)}`:"—"}</span><span class="stat-lbl">ticket médio</span></div>
       <div class="stat" style="${planCount?"border-color:#57DF7F44":""};cursor:pointer" onclick="set('tab','planejamento')">
         <span class="stat-num" style="${planCount?"color:#57DF7F":""}">${planCount}</span><span class="stat-lbl">planejados</span>
       </div>
-      <div class="stat" style="cursor:pointer;${S.historico.length?"border-color:#3A6BF544":""}" onclick="set('tab','historico')">
-        <span class="stat-num" style="${S.historico.length?"color:#3A6BF5":""}">${S.historico.length}</span><span class="stat-lbl">realizados</span>
-      </div>
-      ${S.customEvents.length?`<div class="stat" style="border-color:#F9A82544"><span class="stat-num" style="color:#F9A825">${S.customEvents.length}</span><span class="stat-lbl">adicionados</span></div>`:""}
+      ${tbgt?`<div class="stat" style="border-color:#57DF7F44"><span class="stat-num" style="font-size:18px">R$${fmtBRL(tbgt)}</span><span class="stat-lbl">budget(${S.qtd}×)</span></div>`:""}
     </div>
   </div>`;
 }
 
 function renderTabs(){
-  const tabs=[["eventos","📅 Eventos"],["calendario","🗓 Calendário"],["planejamento","💰 Planejamento"],["historico","🏆 Histórico"],["add","➕ Adicionar"],["scorecard","📊 Scorecard"],["onepager","📄 One Pager"],["time","👥 Time"],["config","⚙ Config"]];
+  const tabs=[["eventos","📅 Eventos"],["calendario","🗓 Calendário"],["planejamento","💰 Planejamento"],["time","👥 Time"]];
   return `<div class="tabs">${tabs.map(([k,l])=>`<div class="tab${S.tab===k?" active":""}" onclick="set('tab','${k}')">${l}</div>`).join("")}</div>`;
 }
 
 function renderFilterBar(fl){
-  if(["planejamento","time","add","config","historico","scorecard","onepager"].includes(S.tab))return "";
   const opts=(arr,cur)=>arr.map(v=>`<option${v===cur?" selected":""}>${v}</option>`).join("");
+  const showFilters=S.tab!=="planejamento"&&S.tab!=="time";
+  if(!showFilters)return "";
   return `<div class="filter-bar">
     <div class="fg"><label>Buscar</label><input style="width:160px" placeholder="nome ou desc..." value="${S.busca}" oninput="set('busca',this.value)"></div>
     <div class="fg"><label>Escopo</label><select onchange="set('escopo',this.value)">${opts(["Todos","Brasil","Internacional"],S.escopo)}</select></div>
@@ -689,7 +392,7 @@ function renderFilterBar(fl){
     <div class="fg"><label>Marca</label><select onchange="set('marca',this.value)">${opts(["Todas","Spun","Ezor","Internacional"],S.marca)}</select></div>
     <div class="fg"><label>Mês</label><select onchange="set('mes',this.value)">${opts(["Todos",...MESES_ORDER],S.mes)}</select></div>
     <div class="fg"><label>Budget/pessoa</label><input style="width:110px" type="number" placeholder="ex: 2000" value="${S.bpp}" oninput="set('bpp',this.value)"></div>
-    <div class="fg"><label>Pessoas</label><input style="width:70px" type="number" min="1" max="9" value="${S.qtd}" oninput="set('qtd',parseInt(this.value)||1)"></div>
+    <div class="fg"><label>Nº pessoas</label><input style="width:70px" type="number" min="1" max="9" value="${S.qtd}" oninput="set('qtd',parseInt(this.value)||1)"></div>
     <button class="toggle-future${S.onlyFuture?" on":""}" onclick="set('onlyFuture',${!S.onlyFuture})">
       <div class="pill${S.onlyFuture?" filled":""}"></div>Só futuros
     </button>
@@ -710,18 +413,15 @@ function renderEventos(fl){
       <div class="lista-head"><span>MÊS</span><span>EVENTO</span><span>MARCA</span><span>ESCOPO</span><span>CATEGORIA</span><span>VALOR</span><span>AÇÃO</span></div>
       ${fl.map(ev=>{
         const cm=CAT_META[ev.cat]||{};const mm=MARCA_META[ev.marca]||{};
-        const past=isPast(ev);const planned=!!S.plan[ev.id];const done=isDone(ev.id);
-        return `<div class="lrow${past?" past":""}${planned?" planned":""}${done?" done":""}" onclick="set('modal',${ev.id})">
-          <span style="color:#888">${ev.mes}${past&&done?` <span class="done-tag">feito</span>`:past?` <span class="past-tag">passado</span>`:isCurrentMonth(ev)?` <span class="future-tag">agora</span>`:""}</span>
-          <span style="font-size:14px;font-weight:700;color:#e8e8e8">${ev.evento}${ev.custom?` <span style="font-size:9px;color:#F9A825;font-weight:700">✦ custom</span>`:""}</span>
+        const past=isPast(ev);const planned=!!S.plan[ev.id];
+        return `<div class="lrow${past?" past":""}${planned?" planned":""}" onclick="set('modal',${ev.id})">
+          <span style="color:#888">${ev.mes}${past?` <span class="past-tag">passado</span>`:isCurrentMonth(ev)?` <span class="future-tag">agora</span>`:""}</span>
+          <span style="font-size:14px;font-weight:700;color:#e8e8e8">${ev.evento}</span>
           ${bdg(ev.marca,mm.c,mm.bg)}
           ${bdg(ev.escopo==="Brasil"?"🇧🇷 BR":"🌍 Intl",ev.escopo==="Brasil"?"#0B8043":"#9B59B6","#1a2a1a")}
           <span style="font-size:11px;color:${cm.c||"#aaa"}">${cm.e||""} ${ev.cat}</span>
           <span style="font-weight:700;color:${ev.vm!==null?"#57DF7F":"#555"}">${ev.vd}</span>
-          <div style="display:flex;gap:5px">
-            ${done?`<span class="done-tag">✓ feito</span>`:`<button class="plan-btn${planned?" added":""}" onclick="event.stopPropagation();${planned?`removePlan(${ev.id})`:`addPlan(${ev.id})`}">${planned?"✓ Plan":"+ Plan"}</button>`}
-            ${past&&!done?`<button class="done-btn" onclick="event.stopPropagation();openHistForm(${ev.id})">+ Registrar</button>`:""}
-          </div>
+          <button class="plan-btn${planned?" added":""}" onclick="event.stopPropagation();${planned?`removePlan(${ev.id})`:`addPlan(${ev.id})`}">${planned?"✓ Adicionado":"+ Planejar"}</button>
         </div>`;
       }).join("")}
     </div>`;
@@ -730,14 +430,13 @@ function renderEventos(fl){
   return `<div class="grid">${fl.map(ev=>{
     const cm=CAT_META[ev.cat]||{};const mm=MARCA_META[ev.marca]||{};
     const px=prox(ev);const tot=ev.vm&&S.qtd>1?ev.vm*S.qtd:null;
-    const past=isPast(ev);const planned=!!S.plan[ev.id];const done=isDone(ev.id);
-    return `<div class="card${past?" past":""}${planned?" planned":""}${done?" done":""}" onclick="set('modal',${ev.id})">
+    const past=isPast(ev);const planned=!!S.plan[ev.id];
+    return `<div class="card${past?" past":""}${planned?" planned":""}" onclick="set('modal',${ev.id})">
       <div class="card-accent" style="background:linear-gradient(90deg,${cm.c||"#57DF7F"},transparent)"></div>
       <div class="card-header">
         <div class="badges">
           ${bdg(ev.mes,"#999","#1e1e1e")}
-          ${done?`<span class="done-tag">✓ realizado</span>`:past?`<span class="past-tag">passado</span>`:isCurrentMonth(ev)?`<span class="future-tag">este mês</span>`:""}
-          ${ev.custom?`<span style="background:#F9A82522;color:#F9A825;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px">✦ custom</span>`:""}
+          ${past?`<span class="past-tag">passado</span>`:isCurrentMonth(ev)?`<span class="future-tag">este mês</span>`:""}
           ${bdg(`${cm.e||""}${ev.cat}`,cm.c,cm.bg)}
         </div>
         ${bdg(ev.marca,mm.c,mm.bg)}
@@ -750,11 +449,9 @@ function renderEventos(fl){
           <div class="card-valor" style="color:${ev.vm!==null?"#57DF7F":"#666"}">${ev.vd}</div>
           ${tot?`<div class="card-total">Total(${S.qtd}×): R$${fmtBRL(tot)}</div>`:""}
         </div>
-        <div style="display:flex;align-items:center;gap:5px">
+        <div style="display:flex;align-items:center;gap:7px">
           ${px.length?`<div class="avatars">${px.slice(0,3).map(p=>`<div class="av" title="${p.nome}" style="background:${hsl(p.nome)}">${p.nome[0]}</div>`).join("")}</div>`:""}
-          ${done?`<span class="done-tag" style="font-size:10px">✓</span>`:
-            `<button class="plan-btn${planned?" added":""}" onclick="event.stopPropagation();${planned?`removePlan(${ev.id})`:`addPlan(${ev.id})`}">${planned?"✓":"+"}</button>`}
-          ${past&&!done?`<button class="done-btn" onclick="event.stopPropagation();openHistForm(${ev.id})" title="Registrar no histórico">🏆</button>`:""}
+          <button class="plan-btn${planned?" added":""}" onclick="event.stopPropagation();${planned?`removePlan(${ev.id})`:`addPlan(${ev.id})`}">${planned?"✓":"+"}</button>
         </div>
       </div>
     </div>`;
@@ -766,7 +463,7 @@ function renderCalendario(fl){
   return `<div class="cal-wrap">
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
       <div style="font-size:18px;font-weight:800;color:#fff">Calendário 2026</div>
-      <div style="font-size:13px;color:#666">— clique em um evento para detalhes</div>
+      <div style="font-size:13px;color:#666">— clique em um evento para ver detalhes</div>
     </div>
     <div class="cal-months">
       ${MESES_ORDER.filter(m=>fl.some(e=>e.mes===m)).map(mes=>{
@@ -781,17 +478,17 @@ function renderCalendario(fl){
             <div class="cal-month-count">${evs.length} evento${evs.length!==1?"s":""}</div>
           </div>
           <div class="cal-events">
-            ${evs.length===0?`<div style="font-size:13px;color:#444;padding:14px 10px;font-style:italic">Sem eventos</div>`:evs.map(ev=>{
-              const cm=CAT_META[ev.cat]||{};const planned=!!S.plan[ev.id];const done=isDone(ev.id);
-              return `<div class="cal-ev${past?" past":""}" onclick="set('modal',${ev.id})">
-                <div class="cal-ev-dot" style="background:${done?"#3A6BF5":cm.c||"#57DF7F"}"></div>
+            ${evs.length===0?`<div class="cal-empty">Sem eventos</div>`:evs.map(ev=>{
+              const cm=CAT_META[ev.cat]||{};const planned=!!S.plan[ev.id];
+              return `<div class="cal-ev${past?" past":""}${planned?" planned":""}" onclick="set('modal',${ev.id})">
+                <div class="cal-ev-dot" style="background:${cm.c||"#57DF7F"}"></div>
                 <div class="cal-ev-info">
                   <div class="cal-ev-name">${ev.evento}</div>
                   <div class="cal-ev-sub">${ev.local} · ${ev.escopo==="Internacional"?"🌍":"🇧🇷"} ${ev.marca!=="—"?ev.marca:""}</div>
                 </div>
                 <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
                   <div class="cal-ev-val">${ev.vm?ev.vd:""}</div>
-                  ${done?`<span style="font-size:9px;color:#3A6BF5;font-weight:700">✓ feito</span>`:planned?`<span style="font-size:9px;color:#57DF7F;font-weight:700">✓ plan</span>`:`<button class="plan-btn" style="font-size:10px;padding:2px 7px" onclick="event.stopPropagation();addPlan(${ev.id})">+</button>`}
+                  ${planned?`<span style="font-size:9px;color:#57DF7F;font-weight:700">✓ plan</span>`:`<button class="plan-btn" style="font-size:10px;padding:2px 7px" onclick="event.stopPropagation();addPlan(${ev.id})">+</button>`}
                 </div>
               </div>`;
             }).join("")}
@@ -804,7 +501,7 @@ function renderCalendario(fl){
 
 function renderPlanejamento(){
   const ids=Object.keys(S.plan).map(Number);
-  const evs=ids.map(id=>allEvents().find(e=>e.id===id)).filter(Boolean).sort((a,b)=>a.n-b.n);
+  const evs=ids.map(id=>E.find(e=>e.id===id)).filter(Boolean).sort((a,b)=>a.n-b.n);
   const futEvs=evs.filter(ev=>isFuture(ev)||isCurrentMonth(ev));
   const pastEvs=evs.filter(ev=>isPast(ev));
   const {total,nd,evs:periodEvs}=totalPlanCusto(S.planPeriod);
@@ -819,20 +516,19 @@ function renderPlanejamento(){
           <div class="plan-item-mes">${ev.mes} · ${ev.local}</div>
           <div style="margin-top:5px">${bdg(`${cm.e||""}${ev.cat}`,cm.c,cm.bg)} ${bdg(ev.escopo==="Brasil"?"🇧🇷":"🌍",ev.escopo==="Brasil"?"#0B8043":"#9B59B6","#1a2a1a")}</div>
         </div>
-        <div style="display:flex;gap:6px">
-          ${past?`<button class="done-btn" onclick="openHistForm(${ev.id})" title="Registrar no histórico">🏆 Feito</button>`:""}
-          <button class="plan-remove" onclick="removePlan(${ev.id})" title="Remover">✕</button>
-        </div>
+        <button class="plan-remove" onclick="removePlan(${ev.id})" title="Remover">✕</button>
       </div>
-      <div class="plan-item-label">Quem vai participar</div>
-      <div class="pessoas-grid" style="margin-bottom:10px">
-        ${TEAM.map(p=>{
-          const on=S.plan[ev.id]?.pessoas?.includes(p.nome);
-          return `<button class="pessoa-toggle${on?" on":""}" onclick="togPlanPessoa(${ev.id},'${p.nome}');savePlanPessoas(${ev.id})">
-            <div style="width:16px;height:16px;border-radius:50%;background:${hsl(p.nome)};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff">${p.nome[0]}</div>
-            ${p.nome}
-          </button>`;
-        }).join("")}
+      <div class="plan-item-pessoas">
+        <div class="plan-item-label">Quem vai participar</div>
+        <div class="pessoas-grid">
+          ${TEAM.map(p=>{
+            const on=S.plan[ev.id]?.pessoas?.includes(p.nome);
+            return `<button class="pessoa-toggle${on?" on":""}" onclick="togPlanPessoa(${ev.id},'${p.nome}')">
+              <div style="width:16px;height:16px;border-radius:50%;background:${hsl(p.nome)};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff">${p.nome[0]}</div>
+              ${p.nome}
+            </button>`;
+          }).join("")}
+        </div>
       </div>
       <div class="plan-item-custo">
         <div>
@@ -846,17 +542,22 @@ function renderPlanejamento(){
   }
 
   const mesBrRows=MESES_ORDER.filter(m=>MES_NUM[m]!==99).map(m=>{
-    const mN=MES_NUM[m];const mEvs=evs.filter(ev=>ev.n===mN);if(!mEvs.length)return"";
+    const mN=MES_NUM[m];
+    const mEvs=evs.filter(ev=>ev.n===mN);
+    if(!mEvs.length)return"";
     const mTot=mEvs.reduce((s,ev)=>s+(planCusto(ev.id)||0),0);
     const mNd=mEvs.filter(ev=>planCusto(ev.id)===null&&ev.vm===null).length;
-    return `<div class="mes-br-row"><span style="color:#888">${m} <span style="color:#555;font-size:10px">${mEvs.length}ev</span></span><span style="font-weight:700;color:#fff">${mTot?`R$ ${fmtBRL(mTot)}`:""} ${mNd?`<span style="color:#555">+${mNd} ND</span>`:""}</span></div>`;
+    return `<div class="mes-br-row">
+      <span class="mes-br-name">${m} <span style="color:#555;font-size:10px">${mEvs.length}ev</span></span>
+      <span class="mes-br-val">${mTot?`R$ ${fmtBRL(mTot)}`:""} ${mNd?`<span style="color:#555">+${mNd} ND</span>`:""}</span>
+    </div>`;
   }).join("");
 
   return `<div class="plan-wrap">
     <div class="plan-list">
-      ${ids.length===0?`<div class="plan-empty">Nenhum evento no planejamento.<br>Adicione clicando em <strong>+ Planejar</strong> ou <strong>+</strong> nos cards.</div>`:""}
+      ${ids.length===0?`<div class="plan-empty">Nenhum evento no planejamento.<br>Adicione eventos clicando em <strong>+ Planejar</strong> ou <strong>+</strong> nos cards.</div>`:""}
       ${futEvs.length?`<div class="plan-section-title">📌 Próximos eventos</div>${futEvs.map(itemHtml).join("")}`:""}
-      ${pastEvs.length?`<div class="plan-section-title" style="color:#f87171">⏮ Passados — clique em 🏆 Feito para registrar</div>${pastEvs.map(itemHtml).join("")}`:""}
+      ${pastEvs.length?`<div class="plan-section-title" style="color:#f87171">⏮ Eventos passados</div>${pastEvs.map(itemHtml).join("")}`:""}
     </div>
     <div class="budget-sidebar">
       <div class="budget-box">
@@ -867,187 +568,36 @@ function renderPlanejamento(){
         <div class="budget-total">
           <div class="budget-total-lbl">Total estimado · ${S.planPeriod}</div>
           <div class="budget-total-val">R$ ${fmtBRL(total)}</div>
-          ${nd?`<div class="budget-nd">${nd} com valor indefinido</div>`:""}
+          ${nd?`<div class="budget-nd">${nd} evento${nd!==1?"s":""} com valor indefinido</div>`:""}
         </div>
-        ${mesBrRows?`<div style="margin-top:12px">${mesBrRows}</div>`:""}
+        <div class="budget-bar-wrap" style="margin-top:14px">
+          <div class="budget-bar-label"><span>Eventos com valor</span><span>${periodEvs.filter(ev=>ev.vm).length}</span></div>
+          <div class="budget-bar-track"><div class="budget-bar-fill" style="width:${periodEvs.length?Math.round((periodEvs.filter(ev=>ev.vm).length/periodEvs.length)*100):0}%;background:linear-gradient(90deg,#57DF7F,#3A6BF5)"></div></div>
+        </div>
+        <div style="margin-top:6px">
+          <div class="budget-bar-label"><span>Total planejados</span><span>${periodEvs.length}</span></div>
+        </div>
       </div>
+      ${mesBrRows?`<div class="budget-box">
+        <div class="budget-box-title">📆 Por mês</div>
+        <div class="mes-breakdown">${mesBrRows}</div>
+      </div>`:""}
       ${ids.length?`<div class="budget-box">
-        <div class="budget-box-title">👥 Participação</div>
+        <div class="budget-box-title">👥 Participação do time</div>
         ${TEAM.map(p=>{
-          const count=evs.filter(ev=>S.plan[ev.id]?.pessoas?.includes(p.nome)).length;if(!count)return"";
-          const c=evs.reduce((s,ev)=>S.plan[ev.id]?.pessoas?.includes(p.nome)?s+(ev.vm||0):s,0);
+          const count=evs.filter(ev=>S.plan[ev.id]?.pessoas?.includes(p.nome)).length;
+          if(!count)return"";
+          const pessoaCusto=evs.reduce((s,ev)=>S.plan[ev.id]?.pessoas?.includes(p.nome)?s+(ev.vm||0):s,0);
           return `<div class="budget-row">
-            <div class="budget-row-lbl" style="display:flex;align-items:center;gap:7px"><div style="width:18px;height:18px;border-radius:50%;background:${hsl(p.nome)};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff">${p.nome[0]}</div>${p.nome} <span style="color:#555;font-size:10px">${count}ev</span></div>
-            <div class="budget-row-val">R$ ${fmtBRL(c)}</div>
+            <div class="budget-row-lbl" style="display:flex;align-items:center;gap:7px">
+              <div style="width:18px;height:18px;border-radius:50%;background:${hsl(p.nome)};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff">${p.nome[0]}</div>
+              ${p.nome} <span style="color:#555;font-size:10px">${count}ev</span>
+            </div>
+            <div class="budget-row-val">R$ ${fmtBRL(pessoaCusto)}</div>
           </div>`;
         }).join("")}
       </div>`:""}
       <button class="export-btn" onclick="exportCSV()">⬇ Exportar CSV</button>
-    </div>
-  </div>`;
-}
-
-function renderHistorico(){
-  if(S.historico.length===0)return`<div class="hist-wrap"><div class="empty" style="padding:60px">Nenhum evento registrado ainda.<br><span style="font-size:13px;color:#444;margin-top:8px;display:block">Após participar de um evento, clique em 🏆 nos cards passados para registrar.</span></div></div>`;
-  const totalGasto=S.historico.reduce((s,h)=>s+(h.custoReal||0),0);
-  const mediaEstrelas=S.historico.filter(h=>h.nota).reduce((s,h,_,a)=>s+h.nota/a.length,0);
-  const pessoasSet=new Set(S.historico.flatMap(h=>h.pessoas||[]));
-  return `<div class="hist-wrap">
-    <div class="hist-summary">
-      <div class="hist-summary-title">📊 Resumo do ano</div>
-      <div class="hist-kpi-row">
-        <div class="hist-kpi"><div class="hist-kpi-num">${S.historico.length}</div><div class="hist-kpi-lbl">eventos realizados</div></div>
-        <div class="hist-kpi"><div class="hist-kpi-num" style="color:#3A6BF5">R$ ${fmtBRL(totalGasto)}</div><div class="hist-kpi-lbl">custo real total</div></div>
-        <div class="hist-kpi"><div class="hist-kpi-num" style="color:#F9A825">${mediaEstrelas.toFixed(1)}★</div><div class="hist-kpi-lbl">média de avaliação</div></div>
-        <div class="hist-kpi"><div class="hist-kpi-num">${pessoasSet.size}</div><div class="hist-kpi-lbl">pessoas participaram</div></div>
-      </div>
-    </div>
-    <div class="hist-grid">
-      ${[...S.historico].reverse().map(h=>{
-        const cm=CAT_META[h.cat]||{};const stars="★".repeat(h.nota||0)+"☆".repeat(5-(h.nota||0));
-        return `<div class="hist-card">
-          <button class="hist-rm" onclick="removeHistorico(${h.id})" title="Remover">✕</button>
-          <div class="hist-card-top">
-            <div>
-              ${bdg(`${cm.e||""}${h.cat}`,cm.c,cm.bg)}
-              <div class="hist-title" style="margin-top:6px">${h.eventoNome}</div>
-              <div class="hist-meta">📍 ${h.local} · ${h.mes}</div>
-            </div>
-            <div class="hist-stars" title="${h.nota}/5">${stars}</div>
-          </div>
-          <div class="hist-detail">
-            <div class="hist-cell"><div class="hist-cell-lbl">Custo real</div><div class="hist-cell-val" style="color:#3A6BF5">${h.custoReal?`R$ ${fmtBRL(h.custoReal)}`:"—"}</div></div>
-            <div class="hist-cell"><div class="hist-cell-lbl">Participantes</div><div class="hist-cell-val">${h.pessoas&&h.pessoas.length?h.pessoas.join(", "):"—"}</div></div>
-          </div>
-          ${h.notas?`<div class="hist-notes">"${h.notas}"</div>`:""}
-          <div style="font-size:10px;color:#444">Registrado em ${new Date(h.data).toLocaleDateString("pt-BR")}</div>
-        </div>`;
-      }).join("")}
-    </div>
-  </div>`;
-}
-
-function renderAdd(){
-  const f=S.addForm;
-  const opts=(arr,cur)=>arr.map(v=>`<option${v===cur?" selected":""}>${v}</option>`).join("");
-  return `<div class="add-wrap">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
-      <div>
-        <div class="add-section">➕ Adicionar evento manualmente</div>
-        <div class="form-grid">
-          <div class="form-group form-full">
-            <label>Nome do evento *</label>
-            <input placeholder="ex: Web Summit Lisbon 2026" value="${f.evento}" oninput="S.addForm.evento=this.value">
-          </div>
-          <div class="form-group">
-            <label>Mês</label>
-            <select onchange="S.addForm.mes=this.value">${opts(MESES_ORDER.filter(m=>m!=="A definir"),f.mes)}${f.mes==="A definir"?`<option selected>A definir`:`<option>A definir`}</select>
-          </div>
-          <div class="form-group">
-            <label>Local</label>
-            <input placeholder="ex: São Paulo Expo" value="${f.local}" oninput="S.addForm.local=this.value">
-          </div>
-          <div class="form-group">
-            <label>Estado / País</label>
-            <input placeholder="ex: São Paulo / Portugal" value="${f.estado}" oninput="S.addForm.estado=this.value">
-          </div>
-          <div class="form-group">
-            <label>Região</label>
-            <select onchange="S.addForm.regiao=this.value">${opts(["Sudeste","Sul","Norte","Centro-Oeste","Nordeste","Europa","América do Norte","A definir"],f.regiao)}</select>
-          </div>
-          <div class="form-group">
-            <label>Categoria</label>
-            <select onchange="S.addForm.cat=this.value">${opts(Object.keys(CAT_META),f.cat)}</select>
-          </div>
-          <div class="form-group">
-            <label>Marca</label>
-            <select onchange="S.addForm.marca=this.value">${opts(["Spun","Ezor","—"],f.marca)}</select>
-          </div>
-          <div class="form-group">
-            <label>Escopo</label>
-            <select onchange="S.addForm.escopo=this.value">${opts(["Brasil","Internacional"],f.escopo)}</select>
-          </div>
-          <div class="form-group">
-            <label>Valor (R$)</label>
-            <input type="number" placeholder="ex: 1500" value="${f.vm}" oninput="S.addForm.vm=this.value">
-          </div>
-          <div class="form-group">
-            <label>Site / URL</label>
-            <input placeholder="https://..." value="${f.site}" oninput="S.addForm.site=this.value">
-          </div>
-          <div class="form-group form-full">
-            <label>Descrição</label>
-            <textarea placeholder="Breve descrição do evento..." oninput="S.addForm.desc=this.value">${f.desc}</textarea>
-          </div>
-        </div>
-        <div class="form-actions">
-          <button class="btn-primary" onclick="submitAddForm()">✓ Adicionar evento</button>
-          <button class="btn-secondary" onclick="S.addForm={evento:'',mes:'Maio',local:'',estado:'',regiao:'Sudeste',cat:'Marketing & Comunicação',marca:'Spun',escopo:'Brasil',vm:'',site:'',desc:''};render()">Limpar</button>
-        </div>
-        ${S.customEvents.length?`<div style="margin-top:24px">
-          <div class="add-section">📋 Eventos adicionados (${S.customEvents.length})</div>
-          ${S.customEvents.map(ev=>`<div style="display:flex;justify-content:space-between;align-items:center;background:#14141a;border:1px solid #222;border-radius:9px;padding:10px 14px;margin-bottom:7px">
-            <div><div style="font-weight:700;font-size:13px;color:#fff">${ev.evento}</div><div style="font-size:11px;color:#888">${ev.mes} · ${ev.local} · ${ev.vd}</div></div>
-            <button class="btn-danger" style="padding:5px 10px;font-size:12px" onclick="removeCustomEvent(${ev.id})">✕</button>
-          </div>`).join("")}
-        </div>`:""}
-      </div>
-
-      <div>
-        <div class="add-section">📥 Importar via CSV</div>
-        <div class="config-card">
-          <div class="config-desc">Importe vários eventos de uma planilha. O CSV precisa ter colunas: <strong style="color:#e8e8e8">evento, mês, local, estado, categoria, marca, escopo, valor, site, descrição</strong>. A ordem não importa, os nomes sim.</div>
-          <div class="csv-drop" id="csvDrop" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="event.preventDefault();this.classList.remove('drag');handleCSVFile(event.dataTransfer.files[0])" onclick="document.getElementById('csvInput').click()">
-            📂 Arraste um arquivo CSV ou clique para selecionar
-          </div>
-          <input type="file" id="csvInput" accept=".csv" style="display:none" onchange="handleCSVFile(this.files[0])">
-          ${S.csvPreview?`<div class="csv-preview">${S.csvPreview.slice(0,5).join("\n")}${S.csvPreview.length>5?`\n... mais ${S.csvPreview.length-5} linhas`:""}</div>
-          <div class="form-actions">
-            <button class="btn-primary" onclick="importCSV()">✓ Importar ${S.csvPreview.length-1} eventos</button>
-            <button class="btn-secondary" onclick="S.csvPreview=null;render()">Cancelar</button>
-          </div>`:""}
-        </div>
-        <div style="margin-top:8px">
-          <a href="data:text/csv;charset=utf-8,evento%2Cm%C3%AAs%2Clocal%2Cestado%2Ccategoria%2Cmarca%2Cescopo%2Cvalor%2Csite%2Cdescrição%0AExemplo+Summit%2CJunho%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CMarketing+%26+Comunica%C3%A7%C3%A3o%2CSpun%2CBrasil%2C2000%2Chttps%3A%2F%2Fexemplo.com%2FEvento+de+exemplo" download="template_eventos.csv" style="font-size:12px;color:#57DF7F;text-decoration:none">⬇ Baixar template CSV</a>
-        </div>
-      </div>
-    </div>
-  </div>`;
-}
-
-function renderConfig(){
-  return `<div class="config-wrap">
-    <div class="config-section">⚙ Configuração do GitHub Sync</div>
-    <div class="config-card">
-      <div class="config-desc">
-        O dashboard salva planejamento, eventos customizados e histórico num arquivo <code style="background:#1a1a20;padding:2px 6px;border-radius:4px;font-size:12px">data.json</code> no repositório <strong style="color:#e8e8e8">${GITHUB_REPO}</strong>.<br><br>
-        Para salvar e carregar dados, você precisa de um <strong style="color:#e8e8e8">Personal Access Token</strong> do GitHub com permissão <code style="background:#1a1a20;padding:2px 6px;border-radius:4px;font-size:12px">repo</code>. O token fica salvo só no seu navegador, nunca vai pro repositório.
-      </div>
-      <div class="form-group" style="margin-bottom:12px">
-        <label>Personal Access Token</label>
-        <input type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" value="${S.ghToken}" oninput="S.ghToken=this.value;localStorage.setItem('gh_token',this.value)" style="font-family:monospace">
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn-primary" onclick="loadFromGithub()">⬇ Carregar do GitHub</button>
-        <button class="btn-secondary" onclick="saveToGithub()">⬆ Salvar no GitHub</button>
-      </div>
-      <div class="sync-bar" style="margin-top:12px">
-        <div class="sync-dot${S.syncStatus==="syncing"?" syncing":S.syncStatus==="ok"?" ok":S.syncStatus==="err"?" err":""}"></div>
-        <span>${S.syncMsg||"Aguardando ação"}</span>
-      </div>
-      ${S.syncStatus!=="ok"?`<div class="config-status warn" style="margin-top:10px">
-        ⚠ Como criar um token: GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token → marque <strong>repo</strong> → copie e cole acima.
-      </div>`:""}
-    </div>
-    <div class="config-section">📊 Estado atual dos dados</div>
-    <div class="config-card">
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-        ${[["Eventos base",BASE_EVENTS.length,"#57DF7F"],["Eventos customizados",S.customEvents.length,"#F9A825"],["Planejados",Object.keys(S.plan).length,"#57DF7F"],["Realizados",S.historico.length,"#3A6BF5"],["Token salvo",S.ghToken?"Sim":"Não",S.ghToken?"#57DF7F":"#f87171"],["Último sync",S.syncMsg||"—","#888"]].map(([l,v,c])=>`<div style="background:#0f0f14;border-radius:8px;padding:10px 12px"><div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px">${l}</div><div style="font-size:14px;font-weight:700;color:${c}">${v}</div></div>`).join("")}
-      </div>
-      <div style="display:flex;gap:8px;margin-top:14px">
-        <button class="btn-secondary" onclick="if(confirm('Limpar TODO o planejamento e histórico local?')){S.plan={};S.historico={};S.customEvents=[];render();toast('Dados locais limpos')}">🗑 Limpar dados locais</button>
-        <button class="btn-secondary" onclick="exportCSV()">⬇ Exportar CSV do planejamento</button>
-      </div>
     </div>
   </div>`;
 }
@@ -1066,15 +616,15 @@ function renderTime(fl){
           <div class="mav" style="background:${hsl(p.nome)}">${p.nome[0]}</div>
           <div><div style="font-weight:700;font-size:15px;color:#fff">${p.nome}</div><div style="font-size:12px;color:#888">${p.cargo} · ${p.cidade!=="—"?`${p.cidade}, ${p.estado}`:"Localização a definir"}</div></div>
           <div style="margin-left:auto;display:flex;gap:6px">
-            ${bdg(`${fut.length} futuros`,fut.length?"#57DF7F":"#888","#1a2a1a",true)}
+            ${bdg(`${fut.length} próximos`,fut.length?"#57DF7F":"#888","#1a2a1a",true)}
             ${bdg(`${evs.length} total`,"#888","#1e1e1e",true)}
           </div>
         </div>
-        ${evs.length===0?`<div style="font-size:13px;color:#555;font-style:italic;padding:8px 0">Nenhum evento mapeado nesta região.</div>`:`
+        ${evs.length===0?`<div style="font-size:13px;color:#555;font-style:italic;padding:8px 0">Nenhum evento mapeado na região desta pessoa.</div>`:`
         <div class="mevents">${evs.map(ev=>{
-          const cm=CAT_META[ev.cat]||{};const past=isPast(ev);const done=isDone(ev.id);
-          return `<div class="minicard${past?" past":""}" onclick="set('modal',${ev.id})" style="border-color:${done?"#3A6BF5":(cm.c||"#333")}44">
-            <div style="font-size:10px;color:#666;margin-bottom:2px">${ev.mes}${done?" · ✓ feito":past?" · passado":""}</div>
+          const cm=CAT_META[ev.cat]||{};const past=isPast(ev);
+          return `<div class="minicard${past?" past":""}" onclick="set('modal',${ev.id})" style="border-color:${cm.c||"#333"}44">
+            <div style="font-size:10px;color:#666;margin-bottom:2px">${ev.mes}${past?" · passado":""}</div>
             <div style="font-size:13px;font-weight:700;color:#e8e8e8;margin-bottom:4px">${ev.evento}</div>
             ${bdg(`${cm.e||""}${ev.cat}`,cm.c,cm.bg)}
             <div style="font-size:12px;font-weight:700;color:${ev.vm!==null?"#57DF7F":"#555"};margin-top:6px">${ev.vd}</div>
@@ -1083,71 +633,27 @@ function renderTime(fl){
       </div>`;
     }).join("");
   return `<div class="team-wrap">
-    <div class="team-hint">Selecione membros para ver eventos próximos de onde moram.</div>
+    <div class="team-hint">Selecione membros para ver eventos próximos de onde moram. Eventos passados aparecem esmaecidos.</div>
     <div class="person-pills">${pills}</div>
     ${members}
   </div>`;
 }
 
 function renderModal(){
-  if(S.histForm){
-    const ev=allEvents().find(e=>e.id===S.histForm.evId);if(!ev)return"";
-    const stars=[1,2,3,4,5];
-    return `<div class="modal-bg" onclick="S.histForm=null;render()">
-      <div class="modal-box" onclick="event.stopPropagation()">
-        <div class="modal-accent" style="background:linear-gradient(90deg,#3A6BF5,#57DF7F)"></div>
-        <div class="modal-top">
-          <div style="font-size:13px;color:#888">🏆 Registrar no histórico</div>
-          <button class="modal-close" onclick="S.histForm=null;render()">✕</button>
-        </div>
-        <div class="modal-title">${ev.evento}</div>
-        <div style="font-size:12px;color:#888;margin-bottom:16px">📍 ${ev.local} · ${ev.mes}</div>
-        <div class="form-group" style="margin-bottom:12px">
-          <label>Quem foi?</label>
-          <div class="pessoas-grid" style="margin-top:4px">
-            ${TEAM.map(p=>{const on=S.histForm.pessoas.includes(p.nome);return `<button class="pessoa-toggle${on?" on":""}" onclick="togHistPessoa('${p.nome}')">
-              <div style="width:16px;height:16px;border-radius:50%;background:${hsl(p.nome)};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff">${p.nome[0]}</div>${p.nome}
-            </button>`;}).join("")}
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:12px">
-          <label>Custo real total (R$)</label>
-          <input type="number" placeholder="ex: 3500" value="${S.histForm.custoReal}" oninput="S.histForm.custoReal=this.value">
-        </div>
-        <div class="form-group" style="margin-bottom:12px">
-          <label>Avaliação</label>
-          <div style="display:flex;gap:6px;margin-top:4px">
-            ${stars.map(n=>`<button onclick="S.histForm.nota=${n};render()" style="background:${S.histForm.nota>=n?"#F9A825":"#1a1a20"};border:1px solid ${S.histForm.nota>=n?"#F9A825":"#2e2e38"};border-radius:6px;padding:6px 12px;cursor:pointer;font-size:18px;transition:all .12s">${S.histForm.nota>=n?"★":"☆"}</button>`).join("")}
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:16px">
-          <label>Notas / observações</label>
-          <textarea placeholder="Vale a pena repetir? O que funcionou? Aprendizados..." oninput="S.histForm.notas=this.value" style="min-height:80px">${S.histForm.notas}</textarea>
-        </div>
-        <div class="form-actions">
-          <button class="btn-primary" onclick="submitHistForm()">✓ Salvar no histórico</button>
-          <button class="btn-secondary" onclick="S.histForm=null;render()">Cancelar</button>
-        </div>
-      </div>
-    </div>`;
-  }
-
   if(!S.modal)return"";
-  const ev=allEvents().find(e=>e.id===S.modal);if(!ev)return"";
+  const ev=E.find(e=>e.id===S.modal);if(!ev)return"";
   const cm=CAT_META[ev.cat]||{};const mm=MARCA_META[ev.marca]||{};
-  const px=prox(ev);const past=isPast(ev);const planned=!!S.plan[ev.id];const done=isDone(ev.id);
+  const px=prox(ev);const past=isPast(ev);const planned=!!S.plan[ev.id];
   const tot=ev.vm&&S.qtd>1?ev.vm*S.qtd:null;
-  const hist=S.historico.find(h=>h.eventoId===ev.id);
   return `<div class="modal-bg" onclick="set('modal',null)">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-accent" style="background:linear-gradient(90deg,${done?"#3A6BF5":cm.c||"#57DF7F"},${mm.c||"#3A6BF5"})"></div>
+      <div class="modal-accent" style="background:linear-gradient(90deg,${cm.c||"#57DF7F"},${mm.c||"#3A6BF5"})"></div>
       <div class="modal-top">
         <div class="badges">
           ${bdg(`${cm.e||""}${ev.cat}`,cm.c,cm.bg,true)}
           ${bdg(ev.escopo==="Brasil"?"🇧🇷 Brasil":"🌍 Internacional",ev.escopo==="Brasil"?"#0B8043":"#9B59B6","#1a2a1a",true)}
           ${bdg(ev.marca,mm.c,mm.bg,true)}
-          ${done?`<span class="done-tag">✓ realizado</span>`:past?`<span class="past-tag">passado</span>`:isCurrentMonth(ev)?`<span class="future-tag">este mês</span>`:""}
-          ${ev.custom?`<span style="background:#F9A82522;color:#F9A825;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px">✦ custom</span>`:""}
+          ${past?`<span class="past-tag">passado</span>`:isCurrentMonth(ev)?`<span class="future-tag">este mês</span>`:""}
         </div>
         <button class="modal-close" onclick="set('modal',null)">✕</button>
       </div>
@@ -1162,21 +668,13 @@ function renderModal(){
         <div style="font-size:20px;font-weight:800;color:${ev.vm!==null?"#57DF7F":"#666"}">${ev.vd}</div>
         ${tot?`<div style="font-size:13px;color:#888;margin-top:3px">Para ${S.qtd} pessoas: <strong style="color:#57DF7F">R$ ${fmtBRL(tot)}</strong> (mín.)</div>`:""}
       </div>
-      ${hist?`<div class="msec" style="border:1px solid #3A6BF544"><div class="msec-lbl" style="color:#3A6BF5">🏆 REALIZADO</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px">
-          <div><div style="font-size:10px;color:#666">Custo real</div><div style="font-size:14px;font-weight:700;color:#3A6BF5">${hist.custoReal?`R$ ${fmtBRL(hist.custoReal)}`:"—"}</div></div>
-          <div><div style="font-size:10px;color:#666">Avaliação</div><div style="font-size:14px;color:#F9A825">${"★".repeat(hist.nota||0)}${"☆".repeat(5-(hist.nota||0))}</div></div>
-        </div>
-        ${hist.notas?`<div style="font-size:12px;color:#999;margin-top:8px;font-style:italic">"${hist.notas}"</div>`:""}
-      </div>`:""}
-      <div class="msec"><div class="msec-lbl">📝 DESCRIÇÃO</div><div style="font-size:13px;color:#bbb;line-height:1.6">${ev.desc||"—"}</div></div>
+      <div class="msec"><div class="msec-lbl">📝 DESCRIÇÃO</div><div style="font-size:13px;color:#bbb;line-height:1.6">${ev.desc}</div></div>
       ${px.length?`<div class="msec"><div class="msec-lbl">👥 TIME PRÓXIMO</div><div style="display:flex;flex-wrap:wrap">${px.map(p=>`<div class="mperson"><div style="width:20px;height:20px;border-radius:50%;background:${hsl(p.nome)};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff">${p.nome[0]}</div><span style="font-size:12px;color:#ddd">${p.nome}</span><span style="font-size:10px;color:#555">${p.cidade}</span></div>`).join("")}</div></div>`:""}
-      <div style="display:flex;gap:9px;margin-top:6px;flex-wrap:wrap">
-        ${done?`<button onclick="removeHistorico(${hist.id});set('modal',null)" style="flex:1;background:#f8717122;border:1px solid #f8717155;border-radius:9px;color:#f87171;font-weight:700;font-size:13px;padding:11px;cursor:pointer">✕ Remover do histórico</button>`:
-          `<button onclick="${planned?`removePlan(${ev.id})`:`addPlan(${ev.id})`};set('modal',null)" style="flex:1;background:${planned?"#f8717122":"#57DF7F22"};border:1px solid ${planned?"#f8717155":"#57DF7F55"};border-radius:9px;color:${planned?"#f87171":"#57DF7F"};font-weight:700;font-size:13px;padding:11px;cursor:pointer">${planned?"✕ Remover do planejamento":"+ Adicionar ao planejamento"}</button>`}
-        ${past&&!done?`<button onclick="set('modal',null);openHistForm(${ev.id})" style="flex:1;background:#3A6BF522;border:1px solid #3A6BF555;border-radius:9px;color:#3A6BF5;font-weight:700;font-size:13px;padding:11px;cursor:pointer">🏆 Registrar no histórico</button>`:""}
+      <div style="display:flex;gap:9px;margin-top:6px">
+        <button onclick="${planned?`removePlan(${ev.id})`:`addPlan(${ev.id})`};set('modal',null)" style="flex:1;background:${planned?"#f8717122":"#57DF7F22"};border:1px solid ${planned?"#f8717155":"#57DF7F55"};border-radius:9px;color:${planned?"#f87171":"#57DF7F"};font-weight:700;font-size:13px;padding:11px;cursor:pointer">
+          ${planned?"✕ Remover do planejamento":"+ Adicionar ao planejamento"}
+        </button>
         ${ev.site?`<a class="mlink" style="flex:2;padding:11px" href="${ev.site}" target="_blank">Acessar site oficial →</a>`:""}
-        ${ev.custom?`<button onclick="removeCustomEvent(${ev.id});set('modal',null)" style="background:transparent;border:1px solid #f8717133;border-radius:9px;color:#f87171;font-size:12px;padding:11px;cursor:pointer">✕ Deletar evento</button>`:""}
       </div>
     </div>
   </div>`;
@@ -1186,7 +684,7 @@ function exportCSV(){
   const ids=Object.keys(S.plan).map(Number);
   const rows=[["Evento","Mês","Local","Categoria","Marca","Valor Base","Participantes","Custo Total"]];
   ids.forEach(id=>{
-    const ev=allEvents().find(e=>e.id===id);if(!ev)return;
+    const ev=E.find(e=>e.id===id);if(!ev)return;
     const pessoas=(S.plan[id]?.pessoas||[]).join("; ");
     const custo=planCusto(id);
     rows.push([ev.evento,ev.mes,ev.local,ev.cat,ev.marca,ev.vd,pessoas,custo?`R$ ${fmtBRL(custo)}`:"A definir"]);
@@ -1195,382 +693,6 @@ function exportCSV(){
   const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="planejamento_eventos_2026.csv";a.click();
-}
-
-
-// ── TRAVEL COST ENGINE ────────────────────────────────────────────────────────
-// Base diárias estimadas por tier de cidade
-const CITY_TIER = {
-  "São Paulo":3,"Rio de Janeiro":3,"Brasília":3,
-  "Florianópolis":2,"Porto Alegre":2,"Curitiba":2,"Belo Horizonte":2,
-  "Recife":2,"Salvador":2,"Manaus":2,"Gramado":2,"Foz do Iguaçu":2,
-  "Chapecó":1,"Concórdia":1,"Gravataí":1,"Londrina":1,
-  "EUA":4,"Portugal":4,"Alemanha":4,"França":5,"Reino Unido":4,
-};
-const HOTEL_DIARIA = {1:180, 2:280, 3:420, 4:650, 5:900};
-const ALIM_DIARIA = {1:80, 2:110, 3:160, 4:220, 5:280};
-// Estimativa de voo por escopo/região
-function estimateVoo(ev, numPessoas){
-  if(ev.escopo==="Internacional") return 4800 * numPessoas;
-  const r = ev.regiao||"";
-  if(r==="Sudeste") return 650 * numPessoas;
-  if(r==="Sul") return 800 * numPessoas;
-  if(r==="Centro-Oeste") return 900 * numPessoas;
-  if(r==="Norte"||r==="Nordeste") return 1100 * numPessoas;
-  return 700 * numPessoas;
-}
-function getCityTier(ev){
-  for(const [k,v] of Object.entries(CITY_TIER)){
-    if((ev.local||"").includes(k)||(ev.estado||"").includes(k)) return v;
-  }
-  return ev.escopo==="Internacional"?4:2;
-}
-function estimateTravel(ev, numPessoas, dias=2){
-  const tier = getCityTier(ev);
-  const voo = estimateVoo(ev, numPessoas);
-  const hotel = HOTEL_DIARIA[tier] * dias * numPessoas;
-  const alim = ALIM_DIARIA[tier] * dias * numPessoas;
-  const inscricao = (ev.vm||0) * numPessoas;
-  return {voo, hotel, alim, inscricao, total: voo+hotel+alim+inscricao, tier, dias};
-}
-function getTravelOverride(evId){
-  return S.travelOverrides?.[evId] || null;
-}
-function setTravelOverride(evId, data){
-  if(!S.travelOverrides) S.travelOverrides={};
-  S.travelOverrides[evId]=data;
-  render();
-}
-
-// ── SCORECARD ENGINE ──────────────────────────────────────────────────────────
-const CAT_SCORE_MAP = {
-  "Marketing & Comunicação":10,
-  "Negócios & Empreendedorismo":9,
-  "Social & Influência":8,
-  "Tech & Inovação":8,
-  "SEO & Conteúdo":7,
-  "E-commerce & Varejo":8,
-  "iGaming & Betting":7,
-  "Games & Cultura Pop":6,
-  "RH & Gestão":5,
-};
-function scoreEvent(ev){
-  // 1. Relevância estratégica (categoria) — 0-10
-  const relev = CAT_SCORE_MAP[ev.cat]||5;
-  // 2. Custo-benefício — inverso do custo total, normalizado 0-10
-  const np = S.qtd||1;
-  const {total} = estimateTravel(ev, np);
-  const cbScore = total===0?10 : Math.max(0, 10 - Math.round(total/1500));
-  // 3. Presença do time — quantos membros próximos 0-10
-  const px = prox(ev);
-  const teamScore = Math.min(10, px.length*3);
-  // 4. Futuro — não pontuar passados
-  const timeScore = isPast(ev)?0 : isFuture(ev)?10:8;
-  // 5. Já planejado bônus
-  const planBonus = S.plan[ev.id]?1:0;
-  // Peso: relev 35%, cb 25%, time 20%, timing 20%
-  const total_score = (relev*0.35 + cbScore*0.25 + teamScore*0.20 + timeScore*0.20) + planBonus;
-  return {
-    total: Math.min(10, +total_score.toFixed(1)),
-    relev, cb: cbScore, team: teamScore, timing: timeScore
-  };
-}
-
-// ── ONE PAGER GENERATOR ────────────────────────────────────────────────────────
-function generateOnePager(){
-  const ids = Object.keys(S.plan).map(Number);
-  const evs = ids.map(id=>allEvents().find(e=>e.id===id)).filter(Boolean).sort((a,b)=>a.n-b.n);
-  const np = S.qtd||1;
-  const today = new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
-  
-  // totals
-  let totalInscricao=0, totalViagem=0, totalGeral=0;
-  const rows = evs.map(ev=>{
-    const override = getTravelOverride(ev.id);
-    const travel = override || estimateTravel(ev, S.plan[ev.id]?.pessoas?.length||np);
-    totalInscricao += travel.inscricao||0;
-    totalViagem += (travel.voo||0)+(travel.hotel||0)+(travel.alim||0);
-    totalGeral += travel.total||0;
-    return {ev, travel, pessoas: S.plan[ev.id]?.pessoas||[]};
-  });
-
-  const topByScore = [...allEvents()]
-    .filter(e=>!isPast(e))
-    .map(e=>({e, s:scoreEvent(e)}))
-    .sort((a,b)=>b.s.total-a.s.total)
-    .slice(0,5);
-
-  const catBreakdown = {};
-  rows.forEach(({ev,travel})=>{
-    if(!catBreakdown[ev.cat]) catBreakdown[ev.cat]={total:0,count:0};
-    catBreakdown[ev.cat].total+=travel.total;
-    catBreakdown[ev.cat].count++;
-  });
-
-  const cm = (cat)=>CAT_META[cat]||{c:"#888",bg:"#222"};
-
-  return `
-  <div class="onepager-preview" id="onepager-content">
-    <style>
-      #onepager-content{font-family:'DM Sans',system-ui,sans-serif;color:#1a1a1a;line-height:1.4}
-      #onepager-content *{box-sizing:border-box}
-      .op-header{background:#100F0F;padding:28px 36px;display:flex;justify-content:space-between;align-items:flex-end}
-      .op-logo{height:32px;object-fit:contain}
-      .op-header-right{text-align:right}
-      .op-header-title{color:#57DF7F;font-size:22px;font-weight:800;letter-spacing:-.3px}
-      .op-header-sub{color:#888;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
-      .op-header-date{color:#555;font-size:11px;margin-top:6px}
-      .op-body{padding:28px 36px;background:#fff}
-      .op-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
-      .op-kpi{border-left:3px solid #57DF7F;padding:10px 14px;background:#f8f8f8;border-radius:0 8px 8px 0}
-      .op-kpi-num{font-size:22px;font-weight:800;color:#100F0F}
-      .op-kpi-lbl{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
-      .op-section{font-size:10px;font-weight:800;color:#57DF7F;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #f0f0f0}
-      .op-table{width:100%;border-collapse:collapse;margin-bottom:28px;font-size:12px}
-      .op-table th{background:#100F0F;color:#57DF7F;padding:8px 10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-      .op-table td{padding:9px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
-      .op-table tr:nth-child(even) td{background:#fafafa}
-      .op-table tr:last-child td{border-bottom:none}
-      .op-cat-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
-      .op-total-row td{font-weight:800;background:#f0faf4!important;color:#100F0F;font-size:13px}
-      .op-score-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
-      .op-score-item{flex:1;min-width:140px;border:1px solid #eee;border-radius:8px;padding:10px 12px}
-      .op-score-item.top{border-color:#57DF7F;background:#f0faf4}
-      .op-score-badge{display:inline-block;background:#100F0F;color:#57DF7F;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;margin-bottom:6px}
-      .op-score-name{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:2px}
-      .op-score-meta{font-size:10px;color:#888}
-      .op-score-num{font-size:18px;font-weight:800;color:#57DF7F;margin-top:4px}
-      .op-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
-      .op-pie-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0f0f0}
-      .op-pie-item:last-child{border-bottom:none}
-      .op-pie-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-      .op-pie-name{font-size:12px;color:#444;flex:1}
-      .op-pie-val{font-size:12px;font-weight:700;color:#1a1a1a}
-      .op-footer{background:#100F0F;padding:16px 36px;display:flex;justify-content:space-between;align-items:center}
-      .op-footer-note{font-size:10px;color:#555;max-width:400px;line-height:1.5}
-      .op-footer-brand{color:#57DF7F;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-      .op-bar{height:6px;border-radius:3px;background:#eee;overflow:hidden;margin-top:6px}
-      .op-bar-fill{height:100%;border-radius:3px}
-    </style>
-    <div class="op-header">
-      <div>
-        <img src="https://www.spun.com.br/wp-content/uploads/2026/03/horizontal_2-scaled.png" class="op-logo" onerror="this.style.display='none'">
-        <div style="color:#555;font-size:11px;margin-top:8px;letter-spacing:.08em;text-transform:uppercase">Marketing · Eventos & Presença de Marca</div>
-      </div>
-      <div class="op-header-right">
-        <div class="op-header-title">Budget de Eventos 2026</div>
-        <div class="op-header-sub">Planejamento Estratégico</div>
-        <div class="op-header-date">Gerado em ${today}</div>
-      </div>
-    </div>
-    <div class="op-body">
-      <div class="op-kpis">
-        <div class="op-kpi"><div class="op-kpi-num">${rows.length}</div><div class="op-kpi-lbl">eventos planejados</div></div>
-        <div class="op-kpi" style="border-color:#3A6BF5"><div class="op-kpi-num">R$ ${fmtBRL(totalInscricao)}</div><div class="op-kpi-lbl">inscrições</div></div>
-        <div class="op-kpi" style="border-color:#F9A825"><div class="op-kpi-num">R$ ${fmtBRL(totalViagem)}</div><div class="op-kpi-lbl">viagem & hospedagem</div></div>
-        <div class="op-kpi" style="border-color:#E05C2A"><div class="op-kpi-num" style="color:#E05C2A">R$ ${fmtBRL(totalGeral)}</div><div class="op-kpi-lbl">total estimado</div></div>
-      </div>
-
-      <div class="op-section">📋 Detalhamento de eventos</div>
-      <table class="op-table">
-        <tr><th>Evento</th><th>Mês</th><th>Categoria</th><th>Pessoas</th><th>Inscrição</th><th>Viagem est.</th><th>Total</th></tr>
-        ${rows.map(({ev,travel,pessoas})=>`<tr>
-          <td><strong>${ev.evento}</strong><br><span style="color:#888;font-size:10px">📍 ${ev.local}</span></td>
-          <td style="white-space:nowrap">${ev.mes}</td>
-          <td><span class="op-cat-dot" style="background:${cm(ev.cat).c}"></span>${ev.cat}</td>
-          <td style="font-size:11px">${pessoas.length?pessoas.join(", "):`${np} pessoa${np!==1?"s":""}`}</td>
-          <td>R$ ${fmtBRL(travel.inscricao||0)}</td>
-          <td>R$ ${fmtBRL((travel.voo||0)+(travel.hotel||0)+(travel.alim||0))}</td>
-          <td><strong>R$ ${fmtBRL(travel.total)}</strong></td>
-        </tr>`).join("")}
-        <tr class="op-total-row">
-          <td colspan="4"><strong>TOTAL GERAL</strong></td>
-          <td><strong>R$ ${fmtBRL(totalInscricao)}</strong></td>
-          <td><strong>R$ ${fmtBRL(totalViagem)}</strong></td>
-          <td><strong>R$ ${fmtBRL(totalGeral)}</strong></td>
-        </tr>
-      </table>
-
-      <div class="op-breakdown">
-        <div>
-          <div class="op-section">📊 Por categoria</div>
-          ${Object.entries(catBreakdown).sort((a,b)=>b[1].total-a[1].total).map(([cat,d])=>`
-          <div class="op-pie-item">
-            <div class="op-pie-dot" style="background:${cm(cat).c}"></div>
-            <div class="op-pie-name">${cat} <span style="color:#bbb">(${d.count}ev)</span></div>
-            <div class="op-pie-val">R$ ${fmtBRL(d.total)}</div>
-          </div>`).join("")}
-        </div>
-        <div>
-          <div class="op-section">🏆 Top 5 por score estratégico</div>
-          ${topByScore.map(({e,s},i)=>`<div class="op-score-item${i===0?" top":""}" style="margin-bottom:6px;padding:8px 10px">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <div style="font-size:12px;font-weight:700;color:#1a1a1a">${e.evento}</div>
-              <div style="font-size:16px;font-weight:800;color:${i===0?"#57DF7F":i<3?"#F9A825":"#888"}">${s.total}</div>
-            </div>
-            <div style="font-size:10px;color:#888">${e.mes} · ${e.cat}</div>
-            <div class="op-bar"><div class="op-bar-fill" style="width:${s.total*10}%;background:${i===0?"#57DF7F":i<3?"#F9A825":"#ccc"}"></div></div>
-          </div>`).join("")}
-        </div>
-      </div>
-
-      <div class="op-section">💡 Critérios e metodologia</div>
-      <div style="font-size:12px;color:#666;line-height:1.7;margin-bottom:16px;background:#f8f8f8;border-radius:8px;padding:12px 16px">
-        Os custos de viagem são estimativas baseadas em médias de mercado por categoria de cidade e porte do evento. Os valores de inscrição são os preços oficiais publicados. O scorecard considera quatro dimensões: relevância estratégica da categoria, custo-benefício, presença do time na cidade do evento e timing. Todos os valores devem ser confirmados com cotações reais antes da aprovação final.
-      </div>
-    </div>
-    <div class="op-footer">
-      <div class="op-footer-note">Estimativas sujeitas a alteração. Valores de inscrição baseados em dados públicos disponíveis até a data de geração. Custos de viagem são médias estimadas — recomenda-se cotação prévia.</div>
-      <div class="op-footer-brand">Spun Mídia · ${new Date().getFullYear()}</div>
-    </div>
-  </div>`;
-}
-
-// ── SCORECARD RENDER ──────────────────────────────────────────────────────────
-function renderScorecard(){
-  const allEv = allEvents();
-  const scored = allEv
-    .map(ev=>({ev, score: scoreEvent(ev)}))
-    .sort((a,b)=>b.score.total-a.score.total);
-
-  const np = S.qtd||1;
-  const scoreCatFilter = S.scoreCatFilter||"Todas";
-
-  const filtered_scored = scoreCatFilter==="Todas"?scored:scored.filter(({ev})=>ev.cat===scoreCatFilter);
-  const top = filtered_scored.slice(0,S.scoreShowAll?999:12);
-
-  const rankBadge = (i)=> i===0?"🥇":i===1?"🥈":i===2?"🥉":`#${i+1}`;
-
-  return `<div class="score-wrap">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:8px">
-      <div>
-        <div style="font-size:18px;font-weight:800;color:#fff">Scorecard de Priorização</div>
-        <div style="font-size:13px;color:#666;margin-top:3px">Score automático: relevância estratégica, custo-benefício, presença do time e timing</div>
-      </div>
-      <button class="btn-primary" onclick="set('tab','onepager')" style="padding:9px 18px;font-size:13px">📄 Gerar One Pager</button>
-    </div>
-    <div class="score-filters">
-      ${["Todas",...Object.keys(CAT_META)].map(c=>`<button class="score-filter-btn${scoreCatFilter===c?" active":""}" onclick="S.scoreCatFilter='${c}';render()">${c}</button>`).join("")}
-    </div>
-    <div class="score-grid">
-      ${top.map(({ev,score},i)=>{
-        const np2 = S.plan[ev.id]?.pessoas?.length||np;
-        const travel = getTravelOverride(ev.id)||estimateTravel(ev,np2);
-        const cm2 = CAT_META[ev.cat]||{};
-        const planned = !!S.plan[ev.id];
-        const done = isDone(ev.id);
-        const cls = i===0?"top1":i===1?"top2":i===2?"top3":"";
-        const barColor = score.total>=8?"#57DF7F":score.total>=6?"#F9A825":"#888";
-        return `<div class="score-card ${cls}" onclick="set('modal',${ev.id})">
-          <div class="score-rank">${rankBadge(i)}</div>
-          <div style="margin-bottom:8px;padding-right:32px">
-            ${bdg(`${cm2.e||""}${ev.cat}`,cm2.c,cm2.bg)}
-            ${isPast(ev)?`<span class="past-tag" style="margin-left:4px">passado</span>`:""}
-            ${done?`<span class="done-tag" style="margin-left:4px">✓ feito</span>`:""}
-            ${planned?`<span style="background:#57DF7F22;color:#57DF7F;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;margin-left:4px">planejado</span>`:""}
-          </div>
-          <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:2px">${ev.evento}</div>
-          <div style="font-size:11px;color:#888;margin-bottom:10px">📍 ${ev.local} · ${ev.mes}</div>
-          <div class="score-bar-wrap">
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:#666;margin-bottom:4px"><span>Score total</span><span style="font-weight:800;color:${barColor};font-size:14px">${score.total}/10</span></div>
-            <div class="score-bar-track"><div class="score-bar-fill" style="width:${score.total*10}%;background:${barColor}"></div></div>
-          </div>
-          <div class="score-dims">
-            <div class="score-dim"><div class="score-dim-lbl">Relevância</div><div class="score-dim-val" style="color:#3A6BF5">${score.relev}/10</div></div>
-            <div class="score-dim"><div class="score-dim-lbl">Custo-benef.</div><div class="score-dim-val" style="color:#57DF7F">${score.cb}/10</div></div>
-            <div class="score-dim"><div class="score-dim-lbl">Time local</div><div class="score-dim-val" style="color:#F9A825">${score.team}/10</div></div>
-            <div class="score-dim"><div class="score-dim-lbl">Timing</div><div class="score-dim-val" style="color:#9B59B6">${score.timing}/10</div></div>
-          </div>
-          <div class="travel-section" onclick="event.stopPropagation()">
-            <div class="travel-title">💸 Custo total estimado (${np2} pessoa${np2!==1?"s":""})</div>
-            <div class="travel-row"><span class="travel-lbl">🎟 Inscrição</span><span class="travel-val">${travel.inscricao?`R$ ${fmtBRL(travel.inscricao)}`:"A divulgar"}</span></div>
-            <div class="travel-row"><span class="travel-lbl">✈️ Transporte</span><span class="travel-val">R$ ${fmtBRL(travel.voo)}</span></div>
-            <div class="travel-row"><span class="travel-lbl">🛏 Hotel (${travel.dias||2}d)</span><span class="travel-val">R$ ${fmtBRL(travel.hotel)}</span></div>
-            <div class="travel-row"><span class="travel-lbl">🍽 Alimentação</span><span class="travel-val">R$ ${fmtBRL(travel.alim)}</span></div>
-            <div class="travel-total">
-              <span class="travel-total-lbl">Total estimado</span>
-              <span class="travel-total-val">R$ ${fmtBRL(travel.total)}</span>
-            </div>
-            <div style="display:flex;gap:6px;margin-top:8px">
-              <button class="travel-edit-btn" onclick="openTravelEditor(${ev.id})">✏ Ajustar valores</button>
-              ${!planned&&!done?`<button class="travel-edit-btn" style="border-color:#57DF7F55;color:#57DF7F" onclick="addPlan(${ev.id})">+ Planejar</button>`:""}
-            </div>
-          </div>
-        </div>`;
-      }).join("")}
-    </div>
-    ${filtered_scored.length>12&&!S.scoreShowAll?`<div style="text-align:center;padding:16px"><button class="btn-secondary" onclick="S.scoreShowAll=true;render()">Ver todos os ${filtered_scored.length} eventos</button></div>`:""}
-    ${S.scoreShowAll?`<div style="text-align:center;padding:16px"><button class="btn-secondary" onclick="S.scoreShowAll=false;render()">Ver menos</button></div>`:""}
-  </div>`;
-}
-
-// ── ONE PAGER RENDER ──────────────────────────────────────────────────────────
-function renderOnePager(){
-  const ids = Object.keys(S.plan).map(Number);
-  const hasPlan = ids.length>0;
-  return `<div class="onepager-wrap">
-    <div class="onepager-controls">
-      <div style="font-size:18px;font-weight:800;color:#fff">One Pager de Budget</div>
-      <div style="font-size:13px;color:#666;margin-left:4px">— baseado nos eventos planejados (${ids.length})</div>
-      <div style="margin-left:auto;display:flex;gap:8px">
-        <button class="btn-primary" onclick="window.print()" ${!hasPlan?"disabled":""}>🖨 Imprimir / Salvar PDF</button>
-        <button class="btn-secondary" onclick="set('tab','planejamento')">← Editar planejamento</button>
-        <button class="btn-secondary" onclick="set('tab','scorecard')">← Ver scorecard</button>
-      </div>
-    </div>
-    ${!hasPlan
-      ?`<div class="empty">Nenhum evento no planejamento ainda.<br><span style="font-size:13px;color:#444;margin-top:8px;display:block">Adicione eventos ao planejamento e volte aqui para gerar o one pager.</span></div>`
-      :generateOnePager()
-    }
-  </div>`;
-}
-
-// ── TRAVEL EDITOR ──────────────────────────────────────────────────────────────
-function openTravelEditor(evId){
-  const ev = allEvents().find(e=>e.id===evId);if(!ev)return;
-  const np2 = S.plan[evId]?.pessoas?.length||S.qtd||1;
-  const current = getTravelOverride(evId)||estimateTravel(ev,np2);
-  S.travelEdit={evId, voo:current.voo, hotel:current.hotel, alim:current.alim, inscricao:current.inscricao, dias:current.dias||2};
-  render();
-}
-function saveTravelEdit(){
-  if(!S.travelEdit)return;
-  const {evId,...rest}=S.travelEdit;
-  const t={...rest, total:(+rest.voo||0)+(+rest.hotel||0)+(+rest.alim||0)+(+rest.inscricao||0)};
-  setTravelOverride(evId,t);
-  S.travelEdit=null;
-  render();
-}
-
-function renderTravelEditor(){
-  if(!S.travelEdit)return"";
-  const ev=allEvents().find(e=>e.id===S.travelEdit.evId);
-  if(!ev)return"";
-  const t=S.travelEdit;
-  const total=(+t.voo||0)+(+t.hotel||0)+(+t.alim||0)+(+t.inscricao||0);
-  return `<div class="travel-modal" onclick="S.travelEdit=null;render()">
-    <div class="travel-modal-box" onclick="event.stopPropagation()">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-        <div style="font-weight:800;font-size:16px;color:#fff">✏ Ajustar custos</div>
-        <button style="background:transparent;border:none;color:#666;font-size:18px;cursor:pointer" onclick="S.travelEdit=null;render()">✕</button>
-      </div>
-      <div style="font-size:13px;color:#888;margin-bottom:16px">${ev.evento} · ${ev.mes}</div>
-      ${[["voo","✈️ Transporte (total)"],["hotel","🛏 Hotel (total)"],["alim","🍽 Alimentação (total)"],["inscricao","🎟 Inscrição (total)"],["dias","📅 Dias de evento"]].map(([k,lbl])=>`
-      <div class="form-group" style="margin-bottom:10px">
-        <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.1em;font-weight:600">${lbl}</label>
-        <input type="number" value="${t[k]||0}" oninput="S.travelEdit['${k}']=+this.value;document.getElementById('travel-total').textContent='R$ '+fmtBRL((+S.travelEdit.voo||0)+(+S.travelEdit.hotel||0)+(+S.travelEdit.alim||0)+(+S.travelEdit.inscricao||0))" style="background:#1a1a20;border:1px solid #2e2e38;border-radius:8px;color:#e8e8e8;padding:8px 12px;font-size:13px;outline:none;width:100%">
-      </div>`).join("")}
-      <div style="background:#57DF7F15;border:1px solid #57DF7F33;border-radius:8px;padding:10px 14px;text-align:center;margin:12px 0">
-        <div style="font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.1em">Total estimado</div>
-        <div id="travel-total" style="font-size:22px;font-weight:800;color:#57DF7F">R$ ${fmtBRL(total)}</div>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="btn-primary" style="flex:1" onclick="saveTravelEdit()">✓ Salvar</button>
-        <button class="btn-secondary" onclick="S.travelEdit=null;render()">Cancelar</button>
-        ${getTravelOverride(S.travelEdit.evId)?`<button class="btn-danger" onclick="delete S.travelOverrides[${S.travelEdit.evId}];S.travelEdit=null;render()">Reset</button>`:""}
-      </div>
-    </div>
-  </div>`;
 }
 
 function render(){
@@ -1582,20 +704,11 @@ function render(){
     ${S.tab==="eventos"?renderEventos(fl):""}
     ${S.tab==="calendario"?renderCalendario(fl):""}
     ${S.tab==="planejamento"?renderPlanejamento():""}
-    ${S.tab==="historico"?renderHistorico():""}
-    ${S.tab==="add"?renderAdd():""}
-    ${S.tab==="scorecard"?renderScorecard():""}
-    ${S.tab==="onepager"?renderOnePager():""}
     ${S.tab==="time"?renderTime(fl):""}
-    ${S.tab==="config"?renderConfig():""}
-    ${renderTravelEditor()}
     ${renderModal()}
   `;
 }
-
-// Auto-load on start
 render();
-if(S.ghToken)loadFromGithub();
 </script>
 </body>
 </html>
